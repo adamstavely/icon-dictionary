@@ -1,0 +1,11 @@
+---
+name: "Resume / re-run"
+glyph: sync
+shape: arrows
+task: move
+definition: "Starts a stopped or finished run again."
+use_it_to: "run it again from where it stopped"
+how_to_spot_it: "Two arrows chasing each other in a circle."
+apps: [imin, mcaap]
+not_to_be_confused_with: [undo]
+---

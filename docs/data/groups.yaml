@@ -1,0 +1,29 @@
+# "By shape" groups. id is what icon files use in shape:.
+shapes:
+  - id: marks
+    label: "Stars, flags & markers"
+  - id: arrows
+    label: "Arrows & motion"
+  - id: lenses
+    label: "Lenses, eyes & sparkles"
+  - id: things
+    label: "Files, boxes & links"
+  - id: status
+    label: "Status & time"
+  - id: views
+    label: "Views & layouts"
+
+# "By task" groups. id is what icon files use in task:.
+tasks:
+  - id: keep-track
+    label: "Keep track of things"
+  - id: find
+    label: "Find and look"
+  - id: tell
+    label: "Tell someone"
+  - id: move
+    label: "Move and change things"
+  - id: status
+    label: "Check where things stand"
+  - id: view
+    label: "Change the view"

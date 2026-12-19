@@ -1,0 +1,11 @@
+# Apps covered by the dictionary. id is what icon files use in apps: and changes:.
+- id: imin
+  name: "IMIN"
+- id: mcaap
+  name: "MCAAP"
+- id: clearance
+  name: "Clearance"
+- id: briefing-books
+  name: "Briefing Books"
+- id: knowledge-share
+  name: "Knowledge Share"
