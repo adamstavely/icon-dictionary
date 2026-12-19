@@ -13,7 +13,5 @@ const { changedIn } = useDictionary();
       <div class="id-tile__name" style="flex:1;min-width:0">{{ icon.name }}</div>
       <ChangeBadge v-if="icon.changes.length" :title="'Meaning updated in ' + changedIn(icon)" style="align-self:flex-start" />
     </div>
-    <div class="id-tile__def"><span v-if="note" class="id-note">{{ note }}</span><template v-else>{{ icon.definition }}</template></div>
-    <div v-if="icon.changes.length && !note" class="muted" style="font-size:var(--text-xs)">Meaning updated in {{ changedIn(icon) }}</div>
-  </button>
+    <div class="id-tile__def"><span v-if="note" class="id-note">{{ note }}</span><template v-else>{{ icon.definition }}</template></div>  </button>
 </template>
