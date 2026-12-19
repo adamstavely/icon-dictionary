@@ -7,10 +7,12 @@ import GlyphTile from './GlyphTile.vue';
 import IconTile from './IconTile.vue';
 import IconDetail from './IconDetail.vue';
 import SegControl from './SegControl.vue';
-import { useDictionary } from '../useDictionary.js';
+import { useDictionary, NEW_FOR_DAYS } from '../useDictionary.js';
 
 const d = useDictionary();
-const q = ref(''), app = ref('all'), view = ref('az'), sel = ref(null);
+const q = ref(''), app = ref('all'), view = ref('az'), show = ref('all'), sel = ref(null);
+// "New" is worked out from today's date in the browser, so it stays right between builds
+const today = ref(d.builtOn);
 
 // keep the search in the address, so a search or a selected icon can be shared
 onMounted(() => {
@@ -18,13 +20,16 @@ onMounted(() => {
   if (p.get('q')) q.value = p.get('q');
   if (p.get('app')) app.value = p.get('app');
   if (p.get('view')) view.value = p.get('view');
+  if (['new', 'changed'].includes(p.get('show'))) show.value = p.get('show');
+  today.value = Date.now();
   if (p.get('icon') && d.icon(p.get('icon'))) sel.value = p.get('icon');
 });
-watch([q, app, view, sel], () => {
+watch([q, app, view, show, sel], () => {
   const p = new URLSearchParams();
   if (q.value.trim()) p.set('q', q.value.trim());
   if (app.value !== 'all') p.set('app', app.value);
   if (view.value !== 'az') p.set('view', view.value);
+  if (show.value !== 'all') p.set('show', show.value);
   if (sel.value) p.set('icon', sel.value);
   history.replaceState(history.state, '', location.pathname + '?' + p.toString());
 });
@@ -34,7 +39,18 @@ const shapeLabel = Object.fromEntries(d.shapes.map((s) => [s.id, s.label]));
 const taskLabel = Object.fromEntries(d.tasks.map((t) => [t.id, t.label]));
 const text = (i) => [i.name, i.glyph, i.definition, i.useItTo, i.spot, shapeLabel[i.shape], taskLabel[i.task]].join(' ').toLowerCase();
 const oldHit = (i) => ql.value && i.changes.find((c) => c.was.toLowerCase().includes(ql.value));
-const shown = computed(() => d.icons.filter((i) => (app.value === 'all' || i.apps.includes(app.value)) && (!ql.value || text(i).includes(ql.value) || oldHit(i))));
+const matching = computed(() => d.icons.filter((i) => (app.value === 'all' || i.apps.includes(app.value)) && (!ql.value || text(i).includes(ql.value) || oldHit(i))));
+const kinds = { all: () => true, new: (i) => d.isNew(i, today.value), changed: (i) => i.changes.length > 0 };
+const shown = computed(() => matching.value.filter(kinds[show.value]));
+const shows = computed(() => [
+  { value: 'all', label: 'All', count: matching.value.length },
+  { value: 'new', label: 'New', count: matching.value.filter(kinds.new).length },
+  { value: 'changed', label: 'Changed', count: matching.value.filter(kinds.changed).length },
+]);
+const summary = computed(() => {
+  const what = { all: 'icons', new: 'new icons', changed: 'icons with a changed meaning' }[show.value];
+  return `${shown.value.length} ${what}` + (ql.value ? ` match “${q.value.trim()}”` : '') + (app.value !== 'all' ? ` in ${d.appName(app.value)}` : '');
+});
 const sorted = computed(() => shown.value.slice().sort((a, b) => a.name.localeCompare(b.name)));
 const noteFor = (i) => { const h = ql.value && !text(i).includes(ql.value) && oldHit(i); return h ? `In ${d.appName(h.app)}, “${h.was}” is now ${h.now}. This icon now means ${i.name}.` : null; };
 // the panel shows the picked icon while it's in the results, otherwise the first result
@@ -42,7 +58,7 @@ const firstShown = computed(() => view.value === 'az' ? sorted.value[0] : view.v
   ? d.shapes.map((s) => shown.value.find((i) => i.shape === s.id)).find(Boolean)
   : d.tasks.map((t) => shown.value.find((i) => i.task === t.id)).find(Boolean));
 const current = computed(() => (sel.value && shown.value.some((i) => i.slug === sel.value) ? d.icon(sel.value) : firstShown.value) || d.icons[0]);
-const clear = () => { q.value = ''; app.value = 'all'; };
+const clear = () => { q.value = ''; app.value = 'all'; show.value = 'all'; };
 const views = [{ value: 'az', label: 'A–Z' }, { value: 'shape', label: 'By shape' }, { value: 'task', label: 'By task' }];
 </script>
 
@@ -80,14 +96,17 @@ const views = [{ value: 'az', label: 'A–Z' }, { value: 'shape', label: 'By sha
   <div class="id-wrap id-main">
     <div style="min-width:0">
       <div class="id-bar">
-        <div class="muted" style="font-size:var(--text-sm)" aria-live="polite">
-          <template v-if="ql || app !== 'all'">{{ shown.length }} of {{ d.icons.length }} icons<template v-if="ql"> match “{{ q.trim() }}”</template><template v-if="app !== 'all'"> in {{ d.appName(app) }}</template></template>
-          <template v-else>All {{ d.icons.length }} icons</template>
-        </div>
+        <SegControl v-model="show" :options="shows" size="sm" label="Show" />
+        <span class="sr-only" aria-live="polite">{{ summary }}</span>
         <SegControl v-model="view" :options="views" size="sm" label="Browse by" />
       </div>
 
-      <div v-if="!shown.length" class="card empty" role="status">
+      <div v-if="!shown.length && matching.length" class="card empty" role="status">
+        <div class="empty__title">{{ show === 'new' ? 'No new icons' : 'No changed meanings' }}<template v-if="ql"> match “{{ q.trim() }}”</template><template v-if="app !== 'all'"> in {{ d.appName(app) }}</template></div>
+        <div class="empty__text">{{ show === 'new' ? `Icons show here for ${NEW_FOR_DAYS} days after they’re added.` : 'Every icon here means the same thing it always has.' }}</div>
+        <div class="empty__action"><button type="button" class="btn btn-secondary" @click="show = 'all'">Show all icons</button></div>
+      </div>
+      <div v-else-if="!shown.length" class="card empty" role="status">
         <div class="empty__title">No icons match “{{ q.trim() }}”</div>
         <div class="empty__text">Describe its shape, like “arrow” or “circle”, or what you wanted to do.</div>
         <div class="empty__action"><button type="button" class="btn btn-secondary" @click="clear">Clear search</button></div>

@@ -51,6 +51,7 @@ meaning_changes:
 | `how_to_spot_it` | What it looks like, so people can tell it from look-alikes. |
 | `apps` | `all`, or a list of app `id`s from `apps.yaml`, like `[imin, mcaap]`. |
 | `not_to_be_confused_with` | Optional. Other icons, by file name, that look similar but mean something else. |
+| `added` | Optional. The date the icon joined the dictionary, like `2026-12-08`. For 90 days after this date the icon shows under **New**. |
 | `meaning_changes` | Optional. Apps where this icon used to mean something else. Each one adds the badge to the card and a row to “What’s changing”. |
 
 Anything you write below the second `---` appears as extra notes on the icon’s own page.
@@ -59,7 +60,8 @@ Anything you write below the second `---` appears as extra notes on the icon’s
 
 1. Copy an existing file in `docs/icons/` and rename it, for example `docs/icons/share.md`.
 2. Fill in every field. Each IMIN icon can only have one entry: one meaning per icon.
-3. Run the check (below).
+3. Set `added` to today’s date, so people can find it under **New**. It drops out of New by itself after 90 days; you don’t need to remove the date.
+4. Run the check (below).
 
 ## Record a meaning that’s changing
 

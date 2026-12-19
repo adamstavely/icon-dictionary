@@ -39,10 +39,17 @@ export function loadDictionary(docsDir) {
       if (c.now_icon && !glyphFile.glyphs[c.now_icon]) errors.push(`${where}: now_icon "${c.now_icon}" is not an IMIN icon`);
       return { app: c.app, was: c.used_to_mean, now: c.now_find_it_under, nowIcon: c.now_icon };
     });
+    // added: the date the icon joined the dictionary (YYYY-MM-DD). Recent ones show under "New".
+    let added = null;
+    if (data.added != null) {
+      const v = data.added instanceof Date ? data.added.toISOString().slice(0, 10) : String(data.added);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v))) added = v;
+      else errors.push(`${where}: added "${data.added}" must be a date like 2026-12-01`);
+    }
     return {
       slug, name: data.name, glyph: data.glyph, shape: data.shape, task: data.task,
       definition: data.definition, useItTo: data.use_it_to, spot: data.how_to_spot_it,
-      apps: used, allApps: data.apps === 'all', confusedWith: data.not_to_be_confused_with || [], changes,
+      apps: used, allApps: data.apps === 'all', confusedWith: data.not_to_be_confused_with || [], changes, added,
     };
   });
 
@@ -56,8 +63,8 @@ export function loadDictionary(docsDir) {
   }
 
   // the site's own UI icons, plus every shape an entry uses
-  const UI = ['book', 'issue', 'history', 'chevron_right', 'search', 'x', 'download', 'check'];
+  const UI = ['book', 'issue', 'history', 'chevron_right', 'search', 'x', 'download', 'check', 'plus'];
   const usedGlyphs = new Set([...UI, ...icons.flatMap((i) => [i.glyph, ...i.changes.map((c) => c.nowIcon)])]);
   const glyphs = Object.fromEntries([...usedGlyphs].filter((g) => glyphFile.glyphs[g]).map((g) => [g, glyphFile.glyphs[g]]));
-  return { errors, data: { apps, shapes, tasks, icons, glyphs, glyphsSynced: glyphFile.synced } };
+  return { errors, data: { apps, shapes, tasks, icons, glyphs, glyphsSynced: glyphFile.synced, builtOn: new Date().toISOString().slice(0, 10) } };
 }

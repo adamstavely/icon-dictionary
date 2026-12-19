@@ -11,7 +11,8 @@ const d = useDictionary();
 const kind = computed(() => page.value.isNotFound ? '404'
   : page.value.relativePath.startsWith('icons/') ? 'icon'
   : frontmatter.value.layout === 'dictionary' ? 'dictionary'
-  : frontmatter.value.layout === 'changes' ? 'changes' : 'doc');
+  : frontmatter.value.layout === 'changes' ? 'changes'
+  : frontmatter.value.layout === 'wide' ? 'wide' : 'doc');
 </script>
 <template>
   <TopBar :active="kind === 'icon' ? 'dictionary' : kind" />
@@ -20,6 +21,7 @@ const kind = computed(() => page.value.isNotFound ? '404'
     <ChangesPage v-else-if="kind === 'changes'" />
     <IconPage v-else-if="kind === 'icon'" />
     <div v-else-if="kind === '404'" class="id-wrap id-doc"><h1>Page not found</h1><p><a :href="withBase('/')">Go to the icon dictionary</a></p></div>
+    <div v-else-if="kind === 'wide'" class="id-wrap"><Content /></div>
     <div v-else class="id-wrap id-doc"><Content /></div>
   </main>
   <footer class="id-foot">
