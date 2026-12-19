@@ -10,6 +10,7 @@ apps: all
 not_to_be_confused_with: [sync]
 meaning_changes:
   - app: knowledge-share
+    changed: 2026-08-20
     used_to_mean: "Back"
     now_find_it_under: "Back"
     now_icon: arrow_left

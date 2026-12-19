@@ -41,12 +41,13 @@ function share() {
         <div><dt>Used in</dt><dd>{{ d.appList(icon) }}</dd></div>
       </dl>
 
-      <div v-if="icon.changes.length" class="id-retire">
-        <div style="display:flex;align-items:center;gap:var(--space-2)"><ChangeBadge /><div class="id-label">Meaning updated: older meanings, retiring</div></div>
+      <div v-if="icon.changes.length" :class="['id-retire', !d.isChanged(icon) && 'id-retire--past']">
+        <div style="display:flex;align-items:center;gap:var(--space-2)"><ChangeBadge v-if="d.isChanged(icon)" /><div class="id-label">{{ d.isChanged(icon) ? 'Meaning updated: older meanings, retiring' : 'Older meanings' }}</div></div>
         <div v-for="c in icon.changes" :key="c.app" class="id-retire__row">
           <span class="sec">{{ d.appName(c.app) }}:</span> <s class="muted">{{ c.was }}</s>
           <span class="muted"> → now </span><b>{{ c.now }}</b>
           <Glyph :name="c.nowIcon" :size="14" style="color:var(--secondary-foreground);margin-left:4px;vertical-align:-2px" />
+          <span class="muted" style="font-size:var(--text-xs);margin-left:var(--space-1-5)">since {{ d.formatDate(c.on) }}</span>
         </div>
         <a class="linkish" :href="withBase('/changes')" style="display:inline-block;font-size:var(--text-sm);margin-top:var(--space-1-5)">See everything that’s changing</a>
       </div>

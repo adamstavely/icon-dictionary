@@ -10,6 +10,7 @@ apps: [imin, mcaap, clearance]
 not_to_be_confused_with: [star, bookmark, issue]
 meaning_changes:
   - app: clearance
+    changed: 2026-10-30
     used_to_mean: "Bookmark"
     now_find_it_under: "Save for later"
     now_icon: bookmark

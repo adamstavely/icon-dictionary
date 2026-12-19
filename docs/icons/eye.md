@@ -10,6 +10,7 @@ apps: [imin, mcaap, briefing-books]
 not_to_be_confused_with: [search]
 meaning_changes:
   - app: briefing-books
+    changed: 2026-11-18
     used_to_mean: "Show/hide section"
     now_find_it_under: "Switch on the section"
     now_icon: sliders

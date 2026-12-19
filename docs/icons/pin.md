@@ -10,6 +10,7 @@ apps: [imin, mcaap, knowledge-share]
 not_to_be_confused_with: [star, pin-loc]
 meaning_changes:
   - app: mcaap
+    changed: 2026-11-05
     used_to_mean: "Location"
     now_find_it_under: "Location"
     now_icon: pin_loc

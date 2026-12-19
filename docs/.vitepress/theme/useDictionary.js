@@ -6,12 +6,17 @@ const bySlug = Object.fromEntries(data.icons.map((i) => [i.slug, i]));
 const changes = data.icons.flatMap((i) => i.changes.map((c) => ({ ...c, icon: i })))
   .sort((a, b) => (appById[a.app]?.name || '').localeCompare(appById[b.app]?.name || '') || a.icon.name.localeCompare(b.icon.name));
 
-// An icon counts as new for this many days after its "added" date.
+// An icon counts as new for this many days after its "added" date,
+// and shows the changed badge for this many days after a meaning change.
 export const NEW_FOR_DAYS = 90;
+export const CHANGED_FOR_DAYS = 90;
 const DAY = 86400000;
 // The build date until the page loads, then the visitor's own date (set in Layout.vue),
 // so "New" stays right between builds without a hydration mismatch.
 export const today = ref(data.builtOn);
+
+const age = (date) => (new Date(today.value) - new Date(date)) / DAY;
+const isRecent = (c) => age(c.on) < CHANGED_FOR_DAYS;
 
 export function useDictionary() {
   return {
@@ -20,9 +25,13 @@ export function useDictionary() {
     icon: (slug) => bySlug[slug],
     appName: (id) => (appById[id] || {}).name || id,
     appList: (i) => (i.allApps ? 'All apps' : i.apps.map((a) => (appById[a] || {}).name || a).join(', ')),
-    changedIn: (i) => i.changes.map((c) => (appById[c.app] || {}).name || c.app).join(', '),
+    changedIn: (i) => i.changes.filter(isRecent).map((c) => (appById[c.app] || {}).name || c.app).join(', '),
     changesIn: (app) => changes.filter((c) => c.app === app),
     today,
-    isNew: (i) => !!i.added && (new Date(today.value) - new Date(i.added)) / DAY < NEW_FOR_DAYS,
+    isNew: (i) => !!i.added && age(i.added) < NEW_FOR_DAYS,
+    isRecent,
+    // has a meaning change within the last CHANGED_FOR_DAYS days
+    isChanged: (i) => i.changes.some(isRecent),
+    formatDate: (s) => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
   };
 }

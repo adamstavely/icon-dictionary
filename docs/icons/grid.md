@@ -10,6 +10,7 @@ apps: all
 not_to_be_confused_with: [columns]
 meaning_changes:
   - app: knowledge-share
+    changed: 2026-07-14
     used_to_mean: "Apps menu"
     now_find_it_under: "Apps menu"
     now_icon: apps

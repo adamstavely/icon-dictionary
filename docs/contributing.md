@@ -52,7 +52,7 @@ meaning_changes:
 | `apps` | `all`, or a list of app `id`s from `apps.yaml`, like `[imin, mcaap]`. |
 | `not_to_be_confused_with` | Optional. Other icons, by file name, that look similar but mean something else. |
 | `added` | Optional. The date the icon joined the dictionary, like `2026-12-08`. For 90 days after this date the icon shows under **New**. |
-| `meaning_changes` | Optional. Apps where this icon used to mean something else. Each one adds the badge to the card and a row to “What’s changing”. |
+| `meaning_changes` | Optional. Apps where this icon used to mean something else. Each one adds a row to “What’s changing”, and the badge to the card for 90 days. |
 
 ## Add an icon
 
@@ -66,11 +66,12 @@ meaning_changes:
 Add an entry under `meaning_changes` in the icon’s file:
 
 - `app`: the app where it meant something else
+- `changed`: the date the meaning changed, like `2026-12-01`
 - `used_to_mean`: the old meaning, as people knew it
 - `now_find_it_under`: where that old job lives now
 - `now_icon`: the IMIN icon that does the old job now
 
-When an app has finished moving over, delete its entry. The badge goes away once no entries are left.
+The card shows the badge, and the icon appears under **Changed**, for 90 days after the latest `changed` date. After that the badge goes away by itself. The change stays on “What’s changing” and in the icon’s panel, so people can still look up an old meaning. Delete the entry only if you want it gone from the site completely.
 
 ## Add an app
 

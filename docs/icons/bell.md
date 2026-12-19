@@ -10,6 +10,7 @@ apps: all
 
 meaning_changes:
   - app: clearance
+    changed: 2026-12-02
     used_to_mean: "Reminders"
     now_find_it_under: "Reminders"
     now_icon: calendar

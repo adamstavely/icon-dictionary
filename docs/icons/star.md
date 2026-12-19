@@ -10,6 +10,7 @@ apps: all
 not_to_be_confused_with: [bookmark, flag, pin]
 meaning_changes:
   - app: mcaap
+    changed: 2026-12-10
     used_to_mean: "High priority"
     now_find_it_under: "Priority marker"
     now_icon: chevron_up

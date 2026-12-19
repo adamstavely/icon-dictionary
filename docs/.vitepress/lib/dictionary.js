@@ -8,6 +8,12 @@ import path from 'node:path';
 import YAML from 'yaml';
 import matter from 'gray-matter';
 
+// Dates are written YYYY-MM-DD. YAML may hand them over as Date objects.
+function asDate(v) {
+  const t = v instanceof Date ? v.toISOString().slice(0, 10) : String(v);
+  return /^\d{4}-\d{2}-\d{2}$/.test(t) && !isNaN(Date.parse(t)) ? t : null;
+}
+
 const REQUIRED = ['name', 'glyph', 'shape', 'task', 'definition', 'use_it_to', 'how_to_spot_it', 'apps'];
 
 export function loadDictionary(docsDir) {
@@ -34,18 +40,16 @@ export function loadDictionary(docsDir) {
     if (data.apps !== 'all' && !Array.isArray(data.apps)) errors.push(`${where}: apps must be "all" or a list like [imin, mcaap]`);
     for (const a of used) if (!appIds.has(a)) errors.push(`${where}: app "${a}" is not in data/apps.yaml`);
     const changes = (data.meaning_changes || []).map((c, n) => {
-      for (const k of ['app', 'used_to_mean', 'now_find_it_under', 'now_icon']) if (!c[k]) errors.push(`${where}: meaning_changes #${n + 1} is missing "${k}"`);
+      for (const k of ['app', 'changed', 'used_to_mean', 'now_find_it_under', 'now_icon']) if (!c[k]) errors.push(`${where}: meaning_changes #${n + 1} is missing "${k}"`);
+      const on = c.changed ? asDate(c.changed) : null;
+      if (c.changed && !on) errors.push(`${where}: meaning_changes #${n + 1} changed "${c.changed}" must be a date like 2026-12-01`);
       if (c.app && !appIds.has(c.app)) errors.push(`${where}: meaning_changes app "${c.app}" is not in data/apps.yaml`);
       if (c.now_icon && !glyphFile.glyphs[c.now_icon]) errors.push(`${where}: now_icon "${c.now_icon}" is not an IMIN icon`);
-      return { app: c.app, was: c.used_to_mean, now: c.now_find_it_under, nowIcon: c.now_icon };
+      return { app: c.app, on, was: c.used_to_mean, now: c.now_find_it_under, nowIcon: c.now_icon };
     });
     // added: the date the icon joined the dictionary (YYYY-MM-DD). Recent ones show under "New".
-    let added = null;
-    if (data.added != null) {
-      const v = data.added instanceof Date ? data.added.toISOString().slice(0, 10) : String(data.added);
-      if (/^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v))) added = v;
-      else errors.push(`${where}: added "${data.added}" must be a date like 2026-12-01`);
-    }
+    const added = data.added != null ? asDate(data.added) : null;
+    if (data.added != null && !added) errors.push(`${where}: added "${data.added}" must be a date like 2026-12-01`);
     return {
       slug, name: data.name, glyph: data.glyph, shape: data.shape, task: data.task,
       definition: data.definition, useItTo: data.use_it_to, spot: data.how_to_spot_it,

@@ -7,7 +7,7 @@ import GlyphTile from './GlyphTile.vue';
 import IconTile from './IconTile.vue';
 import IconDetail from './IconDetail.vue';
 import SegControl from './SegControl.vue';
-import { useDictionary, NEW_FOR_DAYS } from '../useDictionary.js';
+import { useDictionary, NEW_FOR_DAYS, CHANGED_FOR_DAYS } from '../useDictionary.js';
 
 const d = useDictionary();
 const q = ref(''), app = ref('all'), view = ref('az'), show = ref('all'), sel = ref(null);
@@ -37,7 +37,7 @@ const taskLabel = Object.fromEntries(d.tasks.map((t) => [t.id, t.label]));
 const text = (i) => [i.name, i.glyph, i.definition, i.useItTo, i.spot, shapeLabel[i.shape], taskLabel[i.task]].join(' ').toLowerCase();
 const oldHit = (i) => ql.value && i.changes.find((c) => c.was.toLowerCase().includes(ql.value));
 const matching = computed(() => d.icons.filter((i) => (app.value === 'all' || i.apps.includes(app.value)) && (!ql.value || text(i).includes(ql.value) || oldHit(i))));
-const kinds = { all: () => true, new: (i) => d.isNew(i), changed: (i) => i.changes.length > 0 };
+const kinds = { all: () => true, new: (i) => d.isNew(i), changed: (i) => d.isChanged(i) };
 const shown = computed(() => matching.value.filter(kinds[show.value]));
 const shows = computed(() => [
   { value: 'all', label: 'All', count: matching.value.length },
@@ -45,7 +45,7 @@ const shows = computed(() => [
   { value: 'changed', label: 'Changed', count: matching.value.filter(kinds.changed).length },
 ]);
 const summary = computed(() => {
-  const what = { all: 'icons', new: 'new icons', changed: 'icons with a changed meaning' }[show.value];
+  const what = { all: 'icons', new: 'new icons', changed: 'recently changed icons' }[show.value];
   return `${shown.value.length} ${what}` + (ql.value ? ` match “${q.value.trim()}”` : '') + (app.value !== 'all' ? ` in ${d.appName(app.value)}` : '');
 });
 const sorted = computed(() => shown.value.slice().sort((a, b) => a.name.localeCompare(b.name)));
@@ -86,7 +86,7 @@ const views = [{ value: 'az', label: 'A–Z' }, { value: 'shape', label: 'By sha
       <div class="id-meta">
         <span>{{ d.icons.length }} icons across {{ d.apps.length }} apps</span>
         <span class="id-legend"><span class="id-new">New</span><span>marks an icon added in the last {{ NEW_FOR_DAYS }} days.</span></span>
-        <span class="id-legend"><ChangeBadge /><span>marks one that used to mean something else in some apps.</span> <a class="linkish" :href="withBase('/changes')">See what changed</a></span>
+        <span class="id-legend"><ChangeBadge /><span>marks one whose meaning changed in some apps in the last {{ CHANGED_FOR_DAYS }} days.</span> <a class="linkish" :href="withBase('/changes')">See what changed</a></span>
       </div>
     </div>
   </section>
@@ -101,7 +101,7 @@ const views = [{ value: 'az', label: 'A–Z' }, { value: 'shape', label: 'By sha
 
       <div v-if="!shown.length && matching.length" class="card empty" role="status">
         <div class="empty__title">{{ show === 'new' ? 'No new icons' : 'No changed meanings' }}<template v-if="ql"> match “{{ q.trim() }}”</template><template v-if="app !== 'all'"> in {{ d.appName(app) }}</template></div>
-        <div class="empty__text">{{ show === 'new' ? `Icons show here for ${NEW_FOR_DAYS} days after they’re added.` : 'Every icon here means the same thing it always has.' }}</div>
+        <div class="empty__text">{{ show === 'new' ? `Icons show here for ${NEW_FOR_DAYS} days after they’re added.` : `Icons show here for ${CHANGED_FOR_DAYS} days after their meaning changes.` }}</div>
         <div class="empty__action"><button type="button" class="btn btn-secondary" @click="show = 'all'">Show all icons</button></div>
       </div>
       <div v-else-if="!shown.length" class="card empty" role="status">
@@ -132,7 +132,7 @@ const views = [{ value: 'az', label: 'A–Z' }, { value: 'shape', label: 'By sha
             <div class="card id-rows">
               <button v-for="i in shown.filter((i) => i.task === t.id)" :key="i.slug" type="button" class="id-row" :aria-pressed="current.slug === i.slug" @click="sel = i.slug">
                 <span style="flex:1;min-width:0"><span class="muted">I want to </span>{{ i.useItTo }}</span>
-                <span class="id-row__ans"><GlyphTile :name="i.glyph" :size="28" :selected="current.slug === i.slug" />{{ i.name }}<span v-if="d.isNew(i) || i.changes.length" class="id-tile__marks" style="align-self:center;margin-left:auto"><span v-if="d.isNew(i)" class="id-new">New</span><ChangeBadge v-if="i.changes.length" :title="'Meaning updated in ' + d.changedIn(i)" /></span></span>
+                <span class="id-row__ans"><GlyphTile :name="i.glyph" :size="28" :selected="current.slug === i.slug" />{{ i.name }}<span v-if="d.isNew(i) || d.isChanged(i)" class="id-tile__marks" style="align-self:center;margin-left:auto"><span v-if="d.isNew(i)" class="id-new">New</span><ChangeBadge v-if="d.isChanged(i)" :title="'Meaning updated in ' + d.changedIn(i)" /></span></span>
               </button>
             </div>
           </section>

@@ -5,14 +5,15 @@ import Glyph from './Glyph.vue';
 import ChangeBadge from './ChangeBadge.vue';
 import GlyphTile from './GlyphTile.vue';
 import SegControl from './SegControl.vue';
-import { useDictionary } from '../useDictionary.js';
+import { useDictionary, CHANGED_FOR_DAYS } from '../useDictionary.js';
 
 const d = useDictionary();
 const router = useRouter();
 const app = ref('all');
 const appsWithChanges = d.apps.filter((a) => d.changesIn(a.id).length);
 const options = [{ value: 'all', label: 'All apps', count: d.changes.length }, ...appsWithChanges.map((a) => ({ value: a.id, label: a.name, count: d.changesIn(a.id).length }))];
-const list = computed(() => (app.value === 'all' ? d.changes : d.changesIn(app.value)));
+// newest first
+const list = computed(() => (app.value === 'all' ? d.changes : d.changesIn(app.value)).slice().sort((a, b) => b.on.localeCompare(a.on)));
 const changed = d.icons.filter((i) => i.changes.length);
 const open = (slug) => router.go(withBase('/?icon=' + slug));
 </script>
@@ -22,7 +23,7 @@ const open = (slug) => router.go(withBase('/?icon=' + slug));
     <div class="id-wrap">
       <h1 class="id-h1">What’s changing in your app</h1>
       <p class="id-lede">A few icons are getting new jobs so each one means the same thing everywhere. Nothing goes away: every old job moves to its own icon.</p>
-      <p class="id-lede" style="display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm)"><ChangeBadge />In the dictionary, these icons carry this badge.</p>
+      <p class="id-lede" style="display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm)"><ChangeBadge />In the dictionary, these icons carry this badge for {{ CHANGED_FOR_DAYS }} days after the change.</p>
       <div style="display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-6)">
         <div style="flex:1;min-width:0"><SegControl v-model="app" :options="options" label="App" /></div>
         <button type="button" class="btn btn-secondary" onclick="window.print()"><Glyph name="download" :size="15" />Print a cheat sheet</button>
@@ -33,10 +34,11 @@ const open = (slug) => router.go(withBase('/?icon=' + slug));
   <div class="id-wrap" style="padding-top:var(--space-6);padding-bottom:var(--space-16)">
     <div class="card" style="overflow:hidden">
       <table class="tbl id-ch">
-        <thead><tr><th scope="col">Icon</th><th v-if="app === 'all'" scope="col">App</th><th scope="col">Used to mean</th><th scope="col">Now means</th><th scope="col">Looking for the old one?</th></tr></thead>
+        <thead><tr><th scope="col">Icon</th><th scope="col">Changed</th><th v-if="app === 'all'" scope="col">App</th><th scope="col">Used to mean</th><th scope="col">Now means</th><th scope="col">Looking for the old one?</th></tr></thead>
         <tbody>
           <tr v-for="c in list" :key="c.app + c.icon.slug" @click="open(c.icon.slug)">
             <td><a :href="withBase('/?icon=' + c.icon.slug)" :aria-label="c.icon.name" @click.stop><GlyphTile :name="c.icon.glyph" :size="32" /></a></td>
+            <td class="sec" style="white-space:nowrap"><span style="display:inline-flex;align-items:center;gap:var(--space-2)">{{ d.formatDate(c.on) }}<ChangeBadge v-if="d.isRecent(c)" /></span></td>
             <td v-if="app === 'all'" class="sec">{{ d.appName(c.app) }}</td>
             <td><s class="muted">{{ c.was }}</s></td>
             <td><b>{{ c.icon.name }}</b></td>
