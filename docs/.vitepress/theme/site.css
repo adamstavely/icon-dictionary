@@ -141,3 +141,7 @@ body{margin:0;min-height:100vh;background:var(--background);color:var(--foregrou
 .id-doc th{color:var(--muted-foreground);font-weight:var(--weight-medium)}
 .id-doc [class*="language-"]{position:relative}
 .id-doc .lang,.id-doc .copy{display:none}
+
+/* "New" marker: IMIN green, since blue already means selected */
+.id-tile__marks{display:flex;align-items:center;gap:var(--space-1-5);align-self:flex-start;flex:none}
+.id-new{display:inline-flex;align-items:center;flex:none;height:18px;padding:0 var(--space-1-5);border-radius:9px;background:var(--success-subtle);color:var(--success-foreground);font-size:11px;font-weight:var(--weight-semibold);line-height:1;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--success) 30%,transparent)}

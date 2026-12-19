@@ -11,8 +11,6 @@ import { useDictionary, NEW_FOR_DAYS } from '../useDictionary.js';
 
 const d = useDictionary();
 const q = ref(''), app = ref('all'), view = ref('az'), show = ref('all'), sel = ref(null);
-// "New" is worked out from today's date in the browser, so it stays right between builds
-const today = ref(d.builtOn);
 
 // keep the search in the address, so a search or a selected icon can be shared
 onMounted(() => {
@@ -21,7 +19,6 @@ onMounted(() => {
   if (p.get('app')) app.value = p.get('app');
   if (p.get('view')) view.value = p.get('view');
   if (['new', 'changed'].includes(p.get('show'))) show.value = p.get('show');
-  today.value = Date.now();
   if (p.get('icon') && d.icon(p.get('icon'))) sel.value = p.get('icon');
 });
 watch([q, app, view, show, sel], () => {
@@ -40,7 +37,7 @@ const taskLabel = Object.fromEntries(d.tasks.map((t) => [t.id, t.label]));
 const text = (i) => [i.name, i.glyph, i.definition, i.useItTo, i.spot, shapeLabel[i.shape], taskLabel[i.task]].join(' ').toLowerCase();
 const oldHit = (i) => ql.value && i.changes.find((c) => c.was.toLowerCase().includes(ql.value));
 const matching = computed(() => d.icons.filter((i) => (app.value === 'all' || i.apps.includes(app.value)) && (!ql.value || text(i).includes(ql.value) || oldHit(i))));
-const kinds = { all: () => true, new: (i) => d.isNew(i, today.value), changed: (i) => i.changes.length > 0 };
+const kinds = { all: () => true, new: (i) => d.isNew(i), changed: (i) => i.changes.length > 0 };
 const shown = computed(() => matching.value.filter(kinds[show.value]));
 const shows = computed(() => [
   { value: 'all', label: 'All', count: matching.value.length },
@@ -88,7 +85,8 @@ const views = [{ value: 'az', label: 'A–Z' }, { value: 'shape', label: 'By sha
       </div>
       <div class="id-meta">
         <span>{{ d.icons.length }} icons across {{ d.apps.length }} apps</span>
-        <span class="id-legend"><ChangeBadge /><span>This badge marks an icon that used to mean something else in some apps.</span> <a class="linkish" :href="withBase('/changes')">See what changed</a></span>
+        <span class="id-legend"><span class="id-new">New</span><span>marks an icon added in the last {{ NEW_FOR_DAYS }} days.</span></span>
+        <span class="id-legend"><ChangeBadge /><span>marks one that used to mean something else in some apps.</span> <a class="linkish" :href="withBase('/changes')">See what changed</a></span>
       </div>
     </div>
   </section>

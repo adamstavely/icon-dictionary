@@ -1,13 +1,14 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 import { useData, withBase, Content } from 'vitepress';
 import TopBar from './components/TopBar.vue';
 import DictionaryPage from './components/DictionaryPage.vue';
 import ChangesPage from './components/ChangesPage.vue';
 import IconPage from './components/IconPage.vue';
-import { useDictionary } from './useDictionary.js';
+import { useDictionary, today } from './useDictionary.js';
 const { page, frontmatter } = useData();
 const d = useDictionary();
+onMounted(() => { today.value = Date.now(); });
 const kind = computed(() => page.value.isNotFound ? '404'
   : page.value.relativePath.startsWith('icons/') ? 'icon'
   : frontmatter.value.layout === 'dictionary' ? 'dictionary'
