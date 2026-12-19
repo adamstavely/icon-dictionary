@@ -14,7 +14,7 @@ const appsWithChanges = d.apps.filter((a) => d.changesIn(a.id).length);
 const options = [{ value: 'all', label: 'All apps', count: d.changes.length }, ...appsWithChanges.map((a) => ({ value: a.id, label: a.name, count: d.changesIn(a.id).length }))];
 const list = computed(() => (app.value === 'all' ? d.changes : d.changesIn(app.value)));
 const changed = d.icons.filter((i) => i.changes.length);
-const open = (slug) => router.go(withBase('/icons/' + slug));
+const open = (slug) => router.go(withBase('/?icon=' + slug));
 </script>
 
 <template>
@@ -36,7 +36,7 @@ const open = (slug) => router.go(withBase('/icons/' + slug));
         <thead><tr><th scope="col">Icon</th><th v-if="app === 'all'" scope="col">App</th><th scope="col">Used to mean</th><th scope="col">Now means</th><th scope="col">Looking for the old one?</th></tr></thead>
         <tbody>
           <tr v-for="c in list" :key="c.app + c.icon.slug" @click="open(c.icon.slug)">
-            <td><a :href="withBase('/icons/' + c.icon.slug)" :aria-label="c.icon.name" @click.stop><GlyphTile :name="c.icon.glyph" :size="32" /></a></td>
+            <td><a :href="withBase('/?icon=' + c.icon.slug)" :aria-label="c.icon.name" @click.stop><GlyphTile :name="c.icon.glyph" :size="32" /></a></td>
             <td v-if="app === 'all'" class="sec">{{ d.appName(c.app) }}</td>
             <td><s class="muted">{{ c.was }}</s></td>
             <td><b>{{ c.icon.name }}</b></td>

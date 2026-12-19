@@ -1,15 +1,28 @@
 <script setup>
-// One icon's full entry. mode="panel": beside the dictionary grid (look-alikes switch the panel).
-// mode="page": on the icon's own page (look-alikes are links).
+// One icon's full entry, beside the dictionary grid. Look-alikes switch the panel.
+import { ref, onMounted } from 'vue';
 import { withBase } from 'vitepress';
 import Glyph from './Glyph.vue';
 import GlyphTile from './GlyphTile.vue';
 import ChangeBadge from './ChangeBadge.vue';
 import { useDictionary } from '../useDictionary.js';
-const props = defineProps({ icon: Object, mode: { type: String, default: 'panel' } });
+const props = defineProps({ icon: Object });
 defineEmits(['select']);
 const d = useDictionary();
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// A link that opens the dictionary with this icon selected
+const link = () => location.origin + withBase('/') + '?icon=' + props.icon.slug;
+const canShare = ref(false), copied = ref(false);
+onMounted(() => { canShare.value = typeof navigator.share === 'function'; });
+let timer;
+async function copy() {
+  await navigator.clipboard.writeText(link());
+  copied.value = true; clearTimeout(timer); timer = setTimeout(() => (copied.value = false), 2000);
+}
+function share() {
+  navigator.share({ title: props.icon.name + ' | Icon dictionary', text: props.icon.definition, url: link() }).catch(() => {});
+}
 </script>
 <template>
   <aside class="card id-detail" :aria-label="icon.name">
@@ -20,7 +33,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
       </div>
     </div>
     <div class="id-detail__body">
-      <component :is="mode === 'page' ? 'h1' : 'h2'" class="id-detail__title">{{ icon.name }}</component>
+      <h2 class="id-detail__title">{{ icon.name }}</h2>
       <p class="id-detail__def">{{ icon.definition }}</p>
       <dl class="id-facts">
         <div><dt>Use it to</dt><dd>{{ cap(icon.useItTo) }}</dd></div>
@@ -41,17 +54,21 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
       <div v-if="icon.confusedWith.length">
         <div class="id-label">Not to be confused with</div>
         <div class="id-confuse">
-          <component v-for="slug in icon.confusedWith" :key="slug" :is="mode === 'page' ? 'a' : 'button'"
-            :type="mode === 'page' ? undefined : 'button'" :href="mode === 'page' ? withBase('/icons/' + slug) : undefined"
-            class="id-confuse__row" @click="mode !== 'page' && $emit('select', slug)">
+          <button v-for="slug in icon.confusedWith" :key="slug" type="button" class="id-confuse__row" @click="$emit('select', slug)">
             <GlyphTile :name="d.icon(slug).glyph" :size="30" />
             <span style="flex:1;min-width:0"><b>{{ d.icon(slug).name }}</b><span class="muted"> — {{ d.icon(slug).spot }}</span></span>
             <Glyph name="chevron_right" :size="14" style="color:var(--ink-4);flex:none" />
-          </component>
+          </button>
         </div>
       </div>
 
-      <a v-if="mode === 'panel'" class="linkish" :href="withBase('/icons/' + icon.slug)" style="font-size:var(--text-sm)">Open this icon’s page to share it</a>
+      <div class="id-share">
+        <span class="muted" aria-live="polite">{{ copied ? 'Link copied' : 'Share this icon' }}</span>
+        <span style="display:flex;gap:var(--space-1)">
+          <button v-if="canShare" type="button" class="btn btn-ghost btn-sm" @click="share">Share…</button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="copy"><Glyph :name="copied ? 'check' : 'link'" :size="15" />Copy link</button>
+        </span>
+      </div>
     </div>
   </aside>
 </template>

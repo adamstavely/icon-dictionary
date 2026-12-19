@@ -15,7 +15,7 @@ Every entry in the dictionary comes from a small text file. To change what the s
 | The “By shape” and “By task” groups | `docs/data/groups.yaml` |
 | The icon shapes themselves | `docs/.vitepress/glyphs.json`, copied from the IMIN design system |
 
-The file name becomes the icon’s web address: `docs/icons/star.md` is published at `/icons/star`.
+The file name is how the site refers to the icon: a link to `docs/icons/star.md` is `/?icon=star`, and look-alikes are listed by file name.
 
 ## Edit an icon
 
@@ -53,8 +53,6 @@ meaning_changes:
 | `not_to_be_confused_with` | Optional. Other icons, by file name, that look similar but mean something else. |
 | `added` | Optional. The date the icon joined the dictionary, like `2026-12-08`. For 90 days after this date the icon shows under **New**. |
 | `meaning_changes` | Optional. Apps where this icon used to mean something else. Each one adds the badge to the card and a row to “What’s changing”. |
-
-Anything you write below the second `---` appears as extra notes on the icon’s own page.
 
 ## Add an icon
 

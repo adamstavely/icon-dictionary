@@ -132,13 +132,13 @@ const views = [{ value: 'az', label: 'A–Z' }, { value: 'shape', label: 'By sha
             <div class="card id-rows">
               <button v-for="i in shown.filter((i) => i.task === t.id)" :key="i.slug" type="button" class="id-row" :aria-pressed="current.slug === i.slug" @click="sel = i.slug">
                 <span style="flex:1;min-width:0"><span class="muted">I want to </span>{{ i.useItTo }}</span>
-                <span class="id-row__ans"><GlyphTile :name="i.glyph" :size="28" :selected="current.slug === i.slug" />{{ i.name }}</span>
+                <span class="id-row__ans"><GlyphTile :name="i.glyph" :size="28" :selected="current.slug === i.slug" />{{ i.name }}<span v-if="d.isNew(i) || i.changes.length" class="id-tile__marks" style="align-self:center"><span v-if="d.isNew(i)" class="id-new">New</span><ChangeBadge v-if="i.changes.length" :title="'Meaning updated in ' + d.changedIn(i)" /></span></span>
               </button>
             </div>
           </section>
         </template>
       </template>
     </div>
-    <div v-if="shown.length" class="id-side"><IconDetail :icon="current" mode="panel" @select="sel = $event" /></div>
+    <div v-if="shown.length" class="id-side"><IconDetail :icon="current" @select="sel = $event" /></div>
   </div>
 </template>

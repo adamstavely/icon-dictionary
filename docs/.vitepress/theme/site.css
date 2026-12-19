@@ -62,7 +62,7 @@ body{margin:0;min-height:100vh;background:var(--background);color:var(--foregrou
 .id-row:first-child{border-top:0}
 .id-row:hover{background:var(--background)}
 .id-row[aria-pressed="true"]{background:var(--accent-subtle)}
-.id-row__ans{display:inline-flex;align-items:center;gap:var(--space-2-5);width:200px;flex:none;font-weight:var(--weight-semibold)}
+.id-row__ans{display:inline-flex;align-items:center;gap:var(--space-2-5);width:240px;flex:none;font-weight:var(--weight-semibold)}
 
 /* entry panel */
 .id-detail{overflow:hidden}
@@ -119,9 +119,6 @@ body{margin:0;min-height:100vh;background:var(--background);color:var(--foregrou
 .id-foot .id-wrap{display:flex;gap:var(--space-4);flex-wrap:wrap;justify-content:space-between}
 
 /* one icon's own page */
-.id-crumbs{display:flex;align-items:center;gap:var(--space-1-5);font-size:var(--text-sm);color:var(--muted-foreground);padding-top:var(--space-6)}
-.id-crumbs a{color:var(--link)}
-.id-crumbs a:hover{text-decoration:underline}
 .id-page{max-width:640px;padding-top:var(--space-4);padding-bottom:var(--space-16)}
 .id-notes{margin-top:var(--space-5)}
 
@@ -145,3 +142,4 @@ body{margin:0;min-height:100vh;background:var(--background);color:var(--foregrou
 /* "New" marker: IMIN green, since blue already means selected */
 .id-tile__marks{display:flex;align-items:center;gap:var(--space-1-5);align-self:flex-start;flex:none}
 .id-new{display:inline-flex;align-items:center;flex:none;height:18px;padding:0 var(--space-1-5);border-radius:9px;background:var(--success-subtle);color:var(--success-foreground);font-size:11px;font-weight:var(--weight-semibold);line-height:1;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--success) 30%,transparent)}
+.id-share{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-top:var(--space-1);padding-top:var(--space-3);border-top:1px solid var(--border);font-size:var(--text-sm)}
