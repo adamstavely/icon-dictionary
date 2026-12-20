@@ -9,6 +9,8 @@ import { useDictionary } from '../useDictionary.js';
 const props = defineProps({ icon: Object });
 defineEmits(['select']);
 const d = useDictionary();
+// the dictionary entry for the icon a moved meaning now lives under, when there is one
+const nowEntry = (c) => d.icons.find((i) => i.glyph === c.nowIcon);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // A link that opens the dictionary with this icon selected
@@ -76,16 +78,29 @@ function share() {
         </ul>
       </div>
 
-      <div v-if="icon.changes.length" :class="['id-retire', !d.isChanged(icon) && 'id-retire--past']">
-        <div style="display:flex;align-items:center;gap:var(--space-2)"><ChangeBadge v-if="d.isChanged(icon)" /><div class="id-label">{{ d.isChanged(icon) ? 'Meaning updated: older meanings, retiring' : 'Older meanings' }}</div></div>
-        <div v-for="c in icon.changes" :key="c.app" class="id-retire__row">
-          <span class="sec">{{ d.appName(c.app) }}:</span> <span>{{ c.was }}</span>
-          <span class="muted"> → now </span><b>{{ c.now }}</b>
-          <Glyph :name="c.nowIcon" :size="14" style="color:var(--secondary-foreground);margin-left:4px;vertical-align:-2px" />
-          <span class="muted" style="font-size:var(--text-xs);margin-left:var(--space-1-5)">since {{ d.formatDate(c.on) }}</span>
+      <section v-if="icon.changes.length" :class="['id-mc', !d.isChanged(icon) && 'id-mc--past']" aria-labelledby="id-mc-title">
+        <header class="id-mc__head">
+          <ChangeBadge v-if="d.isChanged(icon)" />
+          <div>
+            <h3 id="id-mc-title" class="id-mc__title">{{ d.isChanged(icon) ? 'Meaning changed recently' : 'Past meanings' }}</h3>
+            <p class="id-mc__sub">{{ d.isChanged(icon) ? 'Some apps used this icon for something else. That job has moved to its own icon.' : 'Some apps once used this icon for something else.' }}</p>
+          </div>
+        </header>
+        <div v-for="c in icon.changes" :key="c.app" class="id-mc__item">
+          <div class="id-mc__app"><b>{{ d.appName(c.app) }}</b><span>{{ d.formatDate(c.on) }}</span></div>
+          <dl class="id-mc__grid">
+            <dt>Used to mean</dt><dd>{{ c.was }}</dd>
+            <dt>For that, use</dt>
+            <dd>
+              <button v-if="nowEntry(c)" type="button" class="id-mc__now" @click="$emit('select', nowEntry(c).slug)">
+                <span class="id-mc__tile"><Glyph :name="c.nowIcon" :size="16" /></span><b>{{ c.now }}</b><Glyph name="chevron-right" :size="14" class="id-mc__chev" />
+              </button>
+              <span v-else class="id-mc__now id-mc__now--static"><span class="id-mc__tile"><Glyph :name="c.nowIcon" :size="16" /></span><b>{{ c.now }}</b></span>
+            </dd>
+          </dl>
         </div>
-        <a class="linkish" :href="withBase('/changes')" style="display:inline-block;font-size:var(--text-sm);margin-top:var(--space-1-5)">See everything that’s changing</a>
-      </div>
+        <a class="id-mc__all" :href="withBase('/changes')">See everything that’s changing<Glyph name="chevron-right" :size="14" /></a>
+      </section>
 
       <div v-if="icon.confusedWith.length">
         <div class="id-label">Not to be confused with</div>
