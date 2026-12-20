@@ -67,7 +67,7 @@ export function loadDictionary(docsDir) {
   }
 
   // the site's own UI icons, plus every shape an entry uses
-  const UI = ['book', 'issue', 'history', 'chevron_right', 'search', 'x', 'download', 'check', 'link', 'sun', 'moon', 'user'];
+  const UI = ['book', 'issue', 'history', 'chevron_right', 'search', 'x', 'download', 'check', 'link', 'sun', 'moon'];
   const usedGlyphs = new Set([...UI, ...icons.flatMap((i) => [i.glyph, ...i.changes.map((c) => c.nowIcon)])]);
   const glyphs = Object.fromEntries([...usedGlyphs].filter((g) => glyphFile.glyphs[g]).map((g) => [g, glyphFile.glyphs[g]]));
   return { errors, data: { apps, shapes, tasks, icons, glyphs, glyphsSynced: glyphFile.synced, builtOn: new Date().toISOString().slice(0, 10) } };

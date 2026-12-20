@@ -159,8 +159,6 @@ body{margin:0;min-height:100vh;background:var(--background);color:var(--foregrou
 .id-top__in{gap:var(--space-3)}
 .id-top__in>.id-top__div:first-of-type{margin:0 var(--space-2)}
 .id-top__in .btn-icon{color:var(--secondary-foreground)}
-/* avatar: IMIN header avatar (accent, 32px, white ring + soft lift) */
-.id-acct__av{margin-left:var(--space-1);width:32px;height:32px;box-shadow:0 0 0 2px var(--card),0 1px 3px rgba(29,53,87,.2)}
 /* cards: IMIN .card shadow and .card-hover lift */
 .id-tile{box-shadow:var(--shadow-sm);transition:transform .18s cubic-bezier(0,0,.2,1),box-shadow .2s,border-color .2s}
 .id-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
@@ -192,5 +190,4 @@ body{margin:0;min-height:100vh;background:var(--background);color:var(--foregrou
 .dark .navlink.active{background:var(--secondary)}
 .dark .seg-control__item--active{background:var(--secondary)}
 .dark .id-brand__mark{color:var(--primary-foreground)}
-.dark .av,.dark .av.av-me{color:var(--accent-foreground)}
 .dark ::selection{background:rgba(96,165,250,.3)}

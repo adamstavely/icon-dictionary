@@ -95,5 +95,3 @@ select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:var(
 .sec-head__title{display:flex;align-items:center;gap:var(--space-2-5);flex:1 1 240px;min-width:0}
 .sec-head__actions{display:flex;align-items:center;gap:var(--space-1-5);flex:none;max-width:100%}
 
-.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:600;font-size:var(--text-xs);flex:none;box-shadow:0 0 0 2px #fff;letter-spacing:0;}
-.av.av-me{background:var(--accent);color:#fff}

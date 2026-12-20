@@ -1,6 +1,7 @@
 <script setup>
 import { useData, withBase } from 'vitepress';
 import Glyph from './Glyph.vue';
+import Avatar from './Avatar.vue';
 defineProps({ active: String });
 const { theme, isDark } = useData();
 </script>
@@ -23,7 +24,7 @@ const { theme, isDark } = useData();
         :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'" @click="isDark = !isDark">
         <Glyph :name="isDark ? 'sun' : 'moon'" :size="21" />
       </button>
-      <span class="av av-me id-acct__av" aria-hidden="true"><Glyph name="user" :size="17" /></span>
+      <Avatar :user="theme.user" />
     </div>
   </header>
 </template>

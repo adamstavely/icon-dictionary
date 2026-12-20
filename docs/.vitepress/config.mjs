@@ -14,6 +14,9 @@ export default defineConfig({
   head: [['meta', { name: 'theme-color', content: '#1D3557' }]],
   themeConfig: {
     // Where "Report a mismatch" goes. Point it at your issue tracker or form.
+    // The signed-in person, for the avatar. A placeholder until the apps' SSO is hooked up:
+    // set it from the SSO session then ({ name, avatar?: photo URL }); with no user, no avatar shows.
+    user: { name: 'Tyler Chen' },
     reportUrl: 'https://github.com/adamstavely/icon-dictionary/issues/new?title=Icon%20mismatch%3A%20',
   },
 });
