@@ -98,16 +98,20 @@ function share() {
         <a class="id-mc__all" :href="withBase('/changes')">See everything that’s changing<Glyph name="chevron-right" :size="14" /></a>
       </section>
 
-      <div v-if="icon.confusedWith.length">
-        <div class="id-label">Not to be confused with</div>
-        <div class="id-confuse">
-          <button v-for="slug in icon.confusedWith" :key="slug" type="button" class="id-confuse__row" @click="$emit('select', slug)">
-            <GlyphTile :name="d.icon(slug).glyph" :size="30" />
-            <span style="flex:1;min-width:0"><b>{{ d.icon(slug).name }}</b><span class="muted"> — {{ d.icon(slug).spot }}</span></span>
-            <Glyph name="chevron-right" :size="14" style="color:var(--ink-4);flex:none" />
-          </button>
-        </div>
-      </div>
+      <section v-if="icon.confusedWith.length" class="id-alike" aria-labelledby="id-alike-title">
+        <header class="id-alike__head">
+          <span class="id-alike__icon"><Glyph name="arrow-left-right" :size="14" :sw="2.25" /></span>
+          <div>
+            <h3 id="id-alike-title" class="id-alike__title">Not to be confused with</h3>
+            <p class="id-alike__sub">These look similar but mean something else.</p>
+          </div>
+        </header>
+        <button v-for="slug in icon.confusedWith" :key="slug" type="button" class="id-alike__row" @click="$emit('select', slug)">
+          <GlyphTile :name="d.icon(slug).glyph" :size="32" />
+          <span class="id-alike__text"><b>{{ d.icon(slug).name }}</b><span>{{ d.icon(slug).spot }}</span></span>
+          <Glyph name="chevron-right" :size="14" class="id-alike__chev" />
+        </button>
+      </section>
 
       <div class="id-share">
         <span class="muted">Share this icon</span>
