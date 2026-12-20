@@ -1,6 +1,6 @@
 <script setup>
 // One icon's full entry, beside the dictionary grid. Look-alikes switch the panel.
-import { ref, onMounted } from 'vue';
+import { ref, computed, watch, onMounted } from 'vue';
 import { withBase } from 'vitepress';
 import Glyph from './Glyph.vue';
 import GlyphTile from './GlyphTile.vue';
@@ -13,13 +13,30 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // A link that opens the dictionary with this icon selected
 const link = () => location.origin + withBase('/') + '?icon=' + props.icon.slug;
-const canShare = ref(false), copied = ref(false);
-onMounted(() => { canShare.value = typeof navigator.share === 'function'; });
-let timer;
+const canShare = ref(false), swapReady = ref(false);
+onMounted(async () => {
+  canShare.value = typeof navigator.share === 'function';
+  // Trenchcoat's elements run in the browser only. The swaps render once Icon Swap is defined, so it sees every state change.
+  await import('@adamstavely/trenchcoat/icon-swap');
+  swapReady.value = true;
+});
+// Copy link: the link icon turns into a tick (Trenchcoat Icon Swap) and a toast confirms it (Trenchcoat Toaster)
+const copyState = ref('link');
 async function copy() {
   await navigator.clipboard.writeText(link());
-  copied.value = true; clearTimeout(timer); timer = setTimeout(() => (copied.value = false), 2000);
+  copyState.value = 'done';
+  const { toast } = await import('@adamstavely/trenchcoat/toaster');
+  toast.success('Link copied', { description: `It opens Iconary at ${props.icon.name}.` });
 }
+
+// The forms of this icon. Pointing at one in "Other ways you'll see it" shows it in the big preview (Icon Swap).
+const forms = computed(() => [
+  { key: 'base', label: 'Outline', glyph: props.icon.glyph, filled: false, when: 'The usual form.' },
+  ...props.icon.variants.map((v, n) => ({ key: 'v' + n, ...v })),
+]);
+const preview = ref('base');
+const shown = computed(() => forms.value.find((f) => f.key === preview.value) || forms.value[0]);
+watch(() => props.icon.slug, () => { preview.value = 'base'; copyState.value = 'link'; });
 function share() {
   navigator.share({ title: props.icon.name + ' | Iconary', text: props.icon.definition, url: link() }).catch(() => {});
 }
@@ -27,9 +44,14 @@ function share() {
 <template>
   <aside class="card id-detail" :aria-label="icon.name">
     <div class="id-detail__hero">
-      <span class="id-detail__big"><Glyph :name="icon.glyph" :size="48" :sw="1.5" /></span>
+      <span class="id-detail__big">
+        <tc-icon-swap v-if="swapReady" :key="icon.slug" :state.prop="preview">
+          <Glyph v-for="f in forms" :key="f.key" :data-state="f.key" :name="f.glyph" :filled="f.filled" :size="48" :sw="1.5" />
+        </tc-icon-swap>
+        <Glyph v-else :name="icon.glyph" :size="48" :sw="1.5" />
+      </span>
       <div class="id-detail__sizes" aria-hidden="true">
-        <span v-for="s in [16, 20, 24]" :key="s"><Glyph :name="icon.glyph" :size="s" /><em>{{ s }}</em></span>
+        <span v-for="s in [16, 20, 24]" :key="s"><Glyph :name="shown.glyph" :filled="shown.filled" :size="s" /><em>{{ s }}</em></span>
       </div>
     </div>
     <div class="id-detail__body">
@@ -44,13 +66,12 @@ function share() {
       <div v-if="icon.variants.length">
         <div class="id-label">Other ways you’ll see it</div>
         <ul class="id-variants">
-          <li>
-            <span class="id-variants__tile"><Glyph :name="icon.glyph" :size="20" /></span>
-            <span><b>Outline</b><span class="muted">The usual form.</span></span>
-          </li>
-          <li v-for="v in icon.variants" :key="v.label">
-            <span class="id-variants__tile"><Glyph :name="v.glyph" :size="20" :filled="v.filled" /></span>
-            <span><b>{{ v.label }}</b><span class="muted">{{ v.when }}</span></span>
+          <li v-for="f in forms" :key="f.key">
+            <button type="button" :aria-pressed="preview === f.key" @mouseenter="preview = f.key" @focus="preview = f.key" @click="preview = f.key"
+              @mouseleave="preview = 'base'">
+              <span class="id-variants__tile"><Glyph :name="f.glyph" :size="20" :filled="f.filled" /></span>
+              <span><b>{{ f.label }}</b><span class="muted">{{ f.when }}</span></span>
+            </button>
           </li>
         </ul>
       </div>
@@ -78,10 +99,13 @@ function share() {
       </div>
 
       <div class="id-share">
-        <span class="muted" aria-live="polite">{{ copied ? 'Link copied' : 'Share this icon' }}</span>
+        <span class="muted">Share this icon</span>
         <span style="display:flex;gap:var(--space-1)">
           <button v-if="canShare" type="button" class="btn btn-ghost btn-sm" @click="share">Share…</button>
-          <button type="button" class="btn btn-ghost btn-sm" @click="copy"><Glyph :name="copied ? 'check' : 'link'" :size="15" />Copy link</button>
+          <button type="button" class="btn btn-ghost btn-sm" @click="copy">
+            <tc-icon-swap v-if="swapReady" :state.prop="copyState" revert-after="1600" @tc-state-change="copyState = 'link'">
+              <Glyph data-state="link" name="link" :size="15" /><Glyph data-state="done" name="check" :size="15" />
+            </tc-icon-swap><Glyph v-else name="link" :size="15" />Copy link</button>
         </span>
       </div>
     </div>

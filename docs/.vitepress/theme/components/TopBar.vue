@@ -34,6 +34,7 @@ onMounted(async () => {
     import('@adamstavely/trenchcoat/header-nav'),
     import('@adamstavely/trenchcoat/notifications'),
     import('@adamstavely/trenchcoat/app-picker'),
+    import('@adamstavely/trenchcoat/toaster'),
   ]);
 });
 </script>
@@ -63,4 +64,6 @@ onMounted(async () => {
       </div>
     </div>
   </header>
+  <!-- Trenchcoat's toast stack, for confirmations such as "Link copied" -->
+  <tc-toaster position="bottom-right" label="Iconary messages"></tc-toaster>
 </template>

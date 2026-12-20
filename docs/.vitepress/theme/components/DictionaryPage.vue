@@ -1,16 +1,30 @@
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import { withBase } from 'vitepress';
 import Glyph from './Glyph.vue';
 import ChangeBadge from './ChangeBadge.vue';
 import GlyphTile from './GlyphTile.vue';
 import IconTile from './IconTile.vue';
+import IconMarks from './IconMarks.vue';
 import IconDetail from './IconDetail.vue';
 import SegControl from './SegControl.vue';
 import { useDictionary, NEW_FOR_DAYS, CHANGED_FOR_DAYS } from '../useDictionary.js';
 
 const d = useDictionary();
 const q = ref(''), app = ref('all'), view = ref('az'), show = ref('all'), sel = ref(null);
+
+// Press / anywhere (outside a field) to jump to the search, as on most reference sites
+const qBox = ref(null);
+function slash(e) {
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+  e.preventDefault();
+  qBox.value?.focus();
+  qBox.value?.select();
+}
+onMounted(() => window.addEventListener('keydown', slash));
+onBeforeUnmount(() => window.removeEventListener('keydown', slash));
 
 // keep the search in the address, so a search or a selected icon can be shared
 onMounted(() => {
@@ -69,7 +83,8 @@ const views = [{ value: 'az', label: 'A–Z' }, { value: 'shape', label: 'By sha
           <label for="id-q" class="field-label">Search</label>
           <div class="id-search">
             <Glyph name="search" :size="19" style="color:var(--secondary-foreground);flex:none" />
-            <input id="id-q" v-model="q" placeholder="Try “star”, “arrow” or “priority”" autocomplete="off" />
+            <input id="id-q" ref="qBox" v-model="q" placeholder="Try “star”, “arrow” or “priority”" autocomplete="off" aria-keyshortcuts="/" @keydown.esc="q ? (q = '') : $event.target.blur()" />
+            <kbd v-if="!q" class="id-kbd" title="Press / to search">/</kbd>
             <button v-if="q" type="button" class="btn btn-ghost btn-icon btn-sm" aria-label="Clear search" @click="q = ''"><Glyph name="x" :size="15" /></button>
           </div>
         </div>
@@ -132,7 +147,7 @@ const views = [{ value: 'az', label: 'A–Z' }, { value: 'shape', label: 'By sha
             <div class="card id-rows">
               <button v-for="i in shown.filter((i) => i.task === t.id)" :key="i.slug" type="button" class="id-row" :aria-pressed="current.slug === i.slug" @click="sel = i.slug">
                 <span style="flex:1;min-width:0"><span class="muted">I want to </span>{{ i.useItTo }}</span>
-                <span class="id-row__ans"><GlyphTile :name="i.glyph" :size="28" :selected="current.slug === i.slug" />{{ i.name }}<span v-if="d.isNew(i) || d.isChanged(i)" class="id-tile__marks" style="align-self:center;margin-left:auto"><span v-if="d.isNew(i)" class="id-new">New</span><ChangeBadge v-if="d.isChanged(i)" :title="'Meaning updated in ' + d.changedIn(i)" /></span></span>
+                <span class="id-row__ans"><GlyphTile :name="i.glyph" :size="28" :selected="current.slug === i.slug" />{{ i.name }}<IconMarks :icon="i" style="align-self:center;margin-left:auto" /></span>
               </button>
             </div>
           </section>

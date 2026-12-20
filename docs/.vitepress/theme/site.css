@@ -194,9 +194,14 @@ body{margin:0;min-height:100vh;background:var(--background);color:var(--foregrou
 
 /* variants in the side card: the usual outline first, then each other form and when it shows */
 .id-variants{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
-.id-variants li{display:flex;align-items:center;gap:var(--space-2-5);padding:var(--space-2) var(--space-2-5);border-top:1px solid var(--border);background:var(--card);font-size:var(--text-xs);line-height:1.4}
+.id-variants li{border-top:1px solid var(--border)}
 .id-variants li:first-child{border-top:0}
-.id-variants li>span:last-child{display:flex;flex-direction:column;min-width:0}
+/* each form is a button: pointing at it, focusing it or tapping it shows it in the big preview */
+.id-variants button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:var(--space-2-5);padding:var(--space-2) var(--space-2-5);background:var(--card);
+  font-size:var(--text-xs);line-height:1.4;cursor:default;transition:background var(--tc-duration-fast) var(--tc-ease-standard)}
+.id-variants button:hover,.id-variants button[aria-pressed=true]{background:var(--secondary)}
+.id-variants button:focus-visible{outline:2px solid var(--ring,var(--primary));outline-offset:-2px;border-radius:inherit}
+.id-variants button>span:last-child{display:flex;flex-direction:column;min-width:0}
 .id-variants b{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--foreground)}
 .id-variants__tile{width:34px;height:34px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--secondary);color:var(--primary)}
 
@@ -219,3 +224,25 @@ tc-header-nav{flex:none}
 /* changed badge, variant: just the icon in gold, no circle. IMIN brand gold in light (3.3:1 on white), bright gold in dark */
 .id-badge{background:none;color:var(--brand-gold);box-shadow:none}
 .dark .id-badge{background:none;color:var(--warning)}
+
+/* Tooltips on the New and changed marks: Trenchcoat's tooltip look (as Header Nav's .ui-hn__tip) — its tokens,
+   shown under the mark after a beat on hover; nothing moves with reduced motion */
+.id-tip{position:relative;display:inline-flex}
+.id-tip::after{content:attr(data-tip);position:absolute;top:calc(100% + var(--tc-space-1-5,6px));right:0;z-index:5;width:max-content;max-width:240px;
+  padding:var(--tc-tooltip-py) var(--tc-tooltip-px);border-radius:var(--tc-tooltip-radius);background:var(--tc-tooltip-bg);box-shadow:var(--tc-shadow-overlay);
+  color:var(--tc-tooltip-fg);font-family:var(--tc-font-sans,var(--font-sans));font-size:var(--tc-tooltip-font-size);font-weight:var(--tc-font-weight-medium);
+  line-height:var(--tc-line-height-tight);white-space:normal;text-align:left;pointer-events:none;
+  visibility:hidden;opacity:0;transform:translateY(-2px);
+  transition:opacity var(--tc-duration-fast) var(--tc-ease-standard),transform var(--tc-duration-base) var(--tc-ease-move),visibility 0s linear var(--tc-duration-base)}
+@media (hover:hover){.id-tip:hover::after{visibility:visible;opacity:1;transform:none;transition-delay:500ms}}
+@media (prefers-reduced-motion:reduce){.id-tip::after{transform:none;transition:none}}
+/* the task list's rows card can't clip the tooltips */
+.id-rows{overflow:visible}
+.id-rows>.id-row:first-child{border-radius:var(--radius-xl) var(--radius-xl) 0 0}
+.id-rows>.id-row:last-child{border-radius:0 0 var(--radius-xl) var(--radius-xl)}
+/* the big preview and the copy button swap icons in place (Trenchcoat Icon Swap) */
+.id-detail__big tc-icon-swap,.id-share tc-icon-swap{display:inline-grid;color:inherit}
+/* the "/" key hint in the search box; it hides while the box has focus */
+.id-kbd{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border:1px solid var(--border-strong);border-bottom-width:2px;
+  border-radius:6px;background:var(--card);color:var(--secondary-foreground);font:500 12px/1 var(--font-mono,ui-monospace,monospace);transition:opacity var(--tc-duration-fast) var(--tc-ease-standard)}
+.id-search:focus-within .id-kbd{opacity:0}

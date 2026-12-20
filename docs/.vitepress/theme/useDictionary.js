@@ -17,6 +17,7 @@ export const today = ref(data.builtOn);
 
 const age = (date) => (new Date(today.value) - new Date(date)) / DAY;
 const isRecent = (c) => age(c.on) < CHANGED_FOR_DAYS;
+const fmt = (s) => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export function useDictionary() {
   return {
@@ -32,6 +33,9 @@ export function useDictionary() {
     isRecent,
     // has a meaning change within the last CHANGED_FOR_DAYS days
     isChanged: (i) => i.changes.some(isRecent),
+    // what the New and changed marks say when pointed at
+    newTip: (i) => `New: added on ${fmt(i.added)}`,
+    changedTip: (i) => 'Meaning changed in ' + i.changes.filter(isRecent).map((c) => `${(appById[c.app] || {}).name || c.app} on ${fmt(c.on)}`).join(', and in '),
     formatDate: (s) => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
   };
 }
