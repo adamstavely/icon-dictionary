@@ -216,3 +216,5 @@ tc-header-nav{flex:none}
 .id-top__end tc-notifications{margin-right:var(--tc-space-2,8px)}
 /* Header Nav's hairline before the avatar, drawn like the header's other divider */
 .id-top__end .ui-hn__sep{background:var(--border-strong);width:1px;height:26px}
+/* dark mode: white on the gold badge disappears, so its icon is drawn in dark ink */
+.dark .id-badge{color:#0F172A}
