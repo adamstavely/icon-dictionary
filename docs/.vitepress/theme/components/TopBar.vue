@@ -51,6 +51,7 @@ onMounted(async () => {
       </nav>
       <div style="flex:1"></div>
       <a class="btn btn-secondary" :href="theme.reportUrl"><Glyph name="message-square-exclamation-point" :size="15" />Report a mismatch</a>
+      <div class="id-top__end">
       <button class="id-theme" type="button" :title="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
         :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'" @click="isDark = !isDark">
         <Glyph :name="isDark ? 'sun' : 'moon'" :size="18" />
@@ -59,6 +60,7 @@ onMounted(async () => {
         <tc-notifications heading="What’s new" :items.prop="feed" @tc-read-change="keepRead" @tc-mark-all-read="keepRead"></tc-notifications>
         <tc-app-picker label="Apps" :apps.prop="apps"></tc-app-picker>
       </tc-header-nav>
+      </div>
     </div>
   </header>
 </template>
