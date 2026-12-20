@@ -67,8 +67,8 @@ body{margin:0;min-height:100vh;background:var(--background);color:var(--foregrou
 /* entry panel */
 .id-detail{overflow:hidden}
 .id-detail__hero{display:flex;align-items:center;justify-content:center;gap:var(--space-6);padding:var(--space-5);border-bottom:1px solid var(--border);
-  background:radial-gradient(circle,color-mix(in srgb,var(--foreground) 16%,transparent) 1px,transparent 1.2px) 0 0/12px 12px,var(--background)}
-.dark .id-detail__hero{background:radial-gradient(circle,rgba(255,255,255,.09) 1px,transparent 1.2px) 0 0/12px 12px,var(--background)}
+  background:radial-gradient(circle,color-mix(in srgb,var(--foreground) 12%,transparent) 1px,transparent 1.2px) 0 0/22px 22px,var(--background)}
+.dark .id-detail__hero{background:radial-gradient(circle,rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/22px 22px,var(--background)}
 .id-detail__big{width:88px;height:88px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:var(--primary);background:var(--card);border:1px solid var(--border)}
 .id-detail__sizes{display:flex;align-items:flex-end;gap:var(--space-3);color:var(--primary)}
 .id-detail__sizes span{display:flex;flex-direction:column;align-items:center;gap:4px}
