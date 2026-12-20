@@ -122,7 +122,7 @@ export function loadDictionary(docsDir) {
 
   // the site's own UI icons, plus every shape an entry uses
   const UI = ['book-open', 'message-square-exclamation-point', 'rotate-ccw-clock', 'chevron-right', 'search', 'x', 'download', 'check', 'link', 'sun', 'moon',
-    'arrow-right', 'arrow-down', 'info', 'funnel', 'mouse-pointer-click', 'keyboard', 'bell', 'share-2', 'gauge', 'shield-check', 'accessibility', 'languages', 'users', 'scan-eye', 'palette'];
+    'arrow-right', 'arrow-down', 'info', 'funnel', 'mouse-pointer-click', 'keyboard', 'bell', 'share-2', 'gauge', 'shield-check', 'accessibility', 'languages', 'users', 'scan-eye', 'palette', 'arrow-left-right'];
   const usedGlyphs = new Set([...UI, ...icons.flatMap((i) => [i.glyph, ...i.changes.map((c) => c.nowIcon), ...i.variants.map((v) => v.glyph)]), ...colors.map((c) => c.icon)]);
   const glyphs = Object.fromEntries([...usedGlyphs].filter((g) => lucideSvg(g)).map((g) => [g, lucideSvg(g)]));
   return { errors, data: { apps, shapes, tasks, icons, colors, glyphs, lucideVersion: lucidePkg.version, builtOn: new Date().toISOString().slice(0, 10) } };
