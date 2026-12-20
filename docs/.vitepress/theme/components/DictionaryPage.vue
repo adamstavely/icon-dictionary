@@ -2,6 +2,7 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import { withBase } from 'vitepress';
 import Glyph from './Glyph.vue';
+import HeroArt from './HeroArt.vue';
 import ChangeBadge from './ChangeBadge.vue';
 import GlyphTile from './GlyphTile.vue';
 import IconTile from './IconTile.vue';
@@ -76,6 +77,7 @@ const views = [{ value: 'az', label: 'A–Z' }, { value: 'shape', label: 'By sha
 <template>
   <section class="id-hero">
     <div class="id-wrap">
+      <HeroArt kind="icons" />
       <h1 class="id-h1">What does this icon mean?</h1>
       <p class="id-lede">Every icon in our apps has one meaning. Search by its name, what it looks like, or what you want to do.</p>
       <div class="id-filters">

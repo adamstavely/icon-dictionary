@@ -3,6 +3,7 @@
 // IMIN design tokens named in docs/data/colors.yaml, so they always match the apps, in light and dark mode.
 import { useData } from 'vitepress';
 import Glyph from './Glyph.vue';
+import HeroArt from './HeroArt.vue';
 import ChangeBadge from './ChangeBadge.vue';
 import { useDictionary } from '../useDictionary.js';
 const d = useDictionary();
@@ -13,6 +14,7 @@ const v = (t) => `var(--${t})`;
 <template>
   <section class="id-hero">
     <div class="id-wrap">
+      <HeroArt kind="colors" />
       <h1 class="id-h1">What does this color mean?</h1>
       <p class="id-lede">Our apps use a few colors to tell you something. Each one has one meaning, the same in every app.</p>
     </div>
