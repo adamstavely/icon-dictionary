@@ -14,6 +14,8 @@ const kind = computed(() => page.value.isNotFound ? '404'
   : frontmatter.value.layout === 'wide' ? 'wide' : 'doc');
 </script>
 <template>
+  <div class="mesh-bg" aria-hidden="true"></div>
+  <div class="id-shell">
   <TopBar :active="kind" />
   <main>
     <DictionaryPage v-if="kind === 'dictionary'" />
@@ -28,4 +30,5 @@ const kind = computed(() => page.value.isNotFound ? '404'
       <a class="linkish" :href="withBase('/contributing')">How to update this dictionary</a>
     </div>
   </footer>
+  </div>
 </template>
