@@ -278,3 +278,4 @@ tc-header-nav{flex:none}
 @media (max-width:720px){.id-steps,.id-lookalikes{grid-template-columns:1fr}.id-story{grid-template-columns:1fr;row-gap:var(--space-3);justify-content:stretch}.id-story__arrow{margin-top:0;justify-self:center}.id-story__arrow-r{display:none}.id-story__arrow-d{display:block}}
 @media (prefers-reduced-motion:reduce){.id-lookalikes__card:hover{transform:none}}
 .id-about__head{max-width:760px}
+.id-step .id-badge{display:inline-flex;vertical-align:-3px;margin:0 1px}

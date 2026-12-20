@@ -7,6 +7,7 @@ import Layout from './Layout.vue';
 import AboutStep from './components/AboutStep.vue';
 import AboutLookalikes from './components/AboutLookalikes.vue';
 import AboutStarStory from './components/AboutStarStory.vue';
+import ChangeBadge from './components/ChangeBadge.vue';
 export default {
   Layout,
   // pieces the About page's markdown can use
@@ -14,5 +15,6 @@ export default {
     app.component('AboutStep', AboutStep);
     app.component('AboutLookalikes', AboutLookalikes);
     app.component('AboutStarStory', AboutStarStory);
+    app.component('ChangeBadge', ChangeBadge);
   },
 };
