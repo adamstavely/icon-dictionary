@@ -19,7 +19,6 @@ const sections = computed(() => [
   { key: 'recent', title: 'Recently changed', note: `(within the last ${CHANGED_FOR_DAYS} days)`, rows: list.value.filter(d.isRecent), empty: `No icons changed meaning in the last ${CHANGED_FOR_DAYS} days.` },
   { key: 'earlier', title: 'Earlier changes', note: '', rows: list.value.filter((c) => !d.isRecent(c)), empty: '' },
 ].filter((sct) => sct.rows.length || sct.empty));
-const changed = d.icons.filter((i) => i.changes.length);
 const open = (slug) => router.go(withBase('/?icon=' + slug));
 </script>
 
@@ -57,21 +56,5 @@ const open = (slug) => router.go(withBase('/?icon=' + slug));
       <p v-else class="muted" style="margin:0">{{ sct.empty }}</p>
     </section>
 
-    <h2 class="id-group__h" style="margin-top:var(--space-10)">Every app, side by side<span>{{ changed.length }}</span></h2>
-    <div class="card" style="overflow-x:auto">
-      <table class="tbl id-ch">
-        <thead><tr><th scope="col">Icon</th><th v-for="a in d.apps" :key="a.id" scope="col">{{ a.name }}</th></tr></thead>
-        <tbody>
-          <tr v-for="i in changed" :key="i.slug" @click="open(i.slug)">
-            <th scope="row"><span style="display:inline-flex;align-items:center;gap:var(--space-2-5)"><GlyphTile :name="i.glyph" :size="28" />{{ i.name }}</span></th>
-            <td v-for="a in d.apps" :key="a.id">
-              <span v-if="i.changes.find((c) => c.app === a.id)" class="id-was"><Glyph :name="i.glyph" :size="13" />was {{ i.changes.find((c) => c.app === a.id).was }}</span>
-              <span v-else-if="i.apps.includes(a.id)" class="sec" style="display:inline-flex;align-items:center;gap:4px"><Glyph name="check" :size="13" style="color:var(--success)" />Same</span>
-              <span v-else class="muted">Not used</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
   </div>
 </template>
