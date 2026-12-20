@@ -3,7 +3,7 @@ import matter from 'gray-matter';
 
 export default defineConfig({
   title: 'Iconary',
-  description: 'What every icon in our apps means, where it’s used, and which look-alikes mean something else.',
+  description: 'What every icon and color in our apps means, where it’s used, and which look-alikes mean something else.',
   lang: 'en-US',
   // For a site served from a sub-path (for example GitHub Pages), build with BASE=/repo-name/
   base: process.env.BASE || '/',
@@ -19,6 +19,6 @@ export default defineConfig({
     // apps' SSO is hooked up: set it from the SSO session then ({ name, email, avatar?: photo URL }).
     user: { name: 'Tyler Chen', email: 'tyler.chen@imin.team' },
     // Where "Report a mismatch" goes. Point it at your issue tracker or form.
-    reportUrl: 'https://github.com/adamstavely/icon-dictionary/issues/new?title=Icon%20mismatch%3A%20',
+    reportUrl: 'https://github.com/adamstavely/icon-dictionary/issues/new?title=Mismatch%3A%20',
   },
 });

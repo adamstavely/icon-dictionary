@@ -2,6 +2,7 @@
 //   docs/data/apps.yaml     apps the dictionary covers
 //   docs/data/groups.yaml   "By shape" and "By task" groups
 //   docs/icons/*.md         one file per icon (front matter = the entry; body = optional extra notes)
+//   docs/data/colors.yaml   the colors that carry a meaning, and the design tokens they come from
 // Icon shapes come from Lucide (the `lucide` package): `glyph` and `now_icon` are Lucide names, such as circle-check.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -92,10 +93,37 @@ export function loadDictionary(docsDir) {
     else if (!c.now) errors.push(`icons/${i.slug}.md: meaning_changes #${n + 1} needs now_find_it_under, because no entry uses the icon "${c.nowIcon}"`);
   }
 
+  // Colors: one meaning per color. Shades come from the IMIN design tokens, so check each named token exists.
+  const tokenCss = ['.vitepress/theme/tokens.css', '.vitepress/theme/site.css'].map(read).join('\n');
+  const hasToken = (t) => new RegExp(`--${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*:`).test(tokenCss);
+  const rawColors = YAML.parse(read('data/colors.yaml')) || [];
+  const colorIds = new Set(rawColors.map((c) => c.id));
+  const colors = rawColors.map((c, n) => {
+    const where = `data/colors.yaml: ${c.id || '#' + (n + 1)}`;
+    for (const k of ['id', 'name', 'means', 'description', 'token', 'tint', 'ink', 'icon', 'example', 'seen_on', 'not_for', 'apps'])
+      if (c[k] == null || c[k] === '') errors.push(`${where}: missing "${k}"`);
+    for (const k of ['token', 'tint', 'ink']) if (c[k] && !hasToken(c[k])) errors.push(`${where}: ${k} "${c[k]}" is not a design token (no --${c[k]} in tokens.css)`);
+    if (c.icon && !lucideSvg(c.icon)) errors.push(`${where}: icon "${c.icon}" is not a Lucide icon name`);
+    const used = c.apps === 'all' ? [...appIds] : Array.isArray(c.apps) ? c.apps : [];
+    if (c.apps !== 'all' && !Array.isArray(c.apps)) errors.push(`${where}: apps must be "all" or a list like [imin, mcaap]`);
+    for (const a of used) if (!appIds.has(a)) errors.push(`${where}: app "${a}" is not in data/apps.yaml`);
+    for (const o of c.not_to_be_confused_with || []) if (!colorIds.has(o)) errors.push(`${where}: not_to_be_confused_with "${o}" is not a color id`);
+    const changes = (c.meaning_changes || []).map((m, k) => {
+      for (const f of ['app', 'changed', 'used_to_mean', 'now_color']) if (!m[f]) errors.push(`${where}: meaning_changes #${k + 1} is missing "${f}"`);
+      const on = m.changed ? asDate(m.changed) : null;
+      if (m.changed && !on) errors.push(`${where}: meaning_changes #${k + 1} changed "${m.changed}" must be a date like 2026-12-01`);
+      if (m.app && !appIds.has(m.app)) errors.push(`${where}: meaning_changes app "${m.app}" is not in data/apps.yaml`);
+      if (m.now_color && !colorIds.has(m.now_color)) errors.push(`${where}: now_color "${m.now_color}" is not a color id`);
+      return { app: m.app, on, was: m.used_to_mean, nowColor: m.now_color };
+    });
+    return { id: c.id, name: c.name, means: c.means, description: c.description, token: c.token, tint: c.tint, ink: c.ink, icon: c.icon,
+      example: c.example, seenOn: c.seen_on || [], notFor: c.not_for, apps: used, allApps: c.apps === 'all', confusedWith: c.not_to_be_confused_with || [], changes };
+  });
+
   // the site's own UI icons, plus every shape an entry uses
   const UI = ['book-open', 'message-square-exclamation-point', 'rotate-ccw-clock', 'chevron-right', 'search', 'x', 'download', 'check', 'link', 'sun', 'moon',
-    'arrow-right', 'arrow-down', 'info', 'funnel', 'mouse-pointer-click', 'keyboard', 'bell', 'share-2', 'gauge', 'shield-check', 'accessibility', 'languages', 'users', 'scan-eye'];
-  const usedGlyphs = new Set([...UI, ...icons.flatMap((i) => [i.glyph, ...i.changes.map((c) => c.nowIcon), ...i.variants.map((v) => v.glyph)])]);
+    'arrow-right', 'arrow-down', 'info', 'funnel', 'mouse-pointer-click', 'keyboard', 'bell', 'share-2', 'gauge', 'shield-check', 'accessibility', 'languages', 'users', 'scan-eye', 'palette'];
+  const usedGlyphs = new Set([...UI, ...icons.flatMap((i) => [i.glyph, ...i.changes.map((c) => c.nowIcon), ...i.variants.map((v) => v.glyph)]), ...colors.map((c) => c.icon)]);
   const glyphs = Object.fromEntries([...usedGlyphs].filter((g) => lucideSvg(g)).map((g) => [g, lucideSvg(g)]));
-  return { errors, data: { apps, shapes, tasks, icons, glyphs, lucideVersion: lucidePkg.version, builtOn: new Date().toISOString().slice(0, 10) } };
+  return { errors, data: { apps, shapes, tasks, icons, colors, glyphs, lucideVersion: lucidePkg.version, builtOn: new Date().toISOString().slice(0, 10) } };
 }

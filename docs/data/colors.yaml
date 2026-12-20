@@ -1,0 +1,106 @@
+# The colors that carry a meaning in our apps. One meaning per color, the same in every app.
+# See CONTRIBUTING.md ("Colors") for what each field is. The shades themselves come from the IMIN design
+# tokens (docs/.vitepress/theme/tokens.css): name the token here, never a hex code, so Iconary always shows
+# exactly what the apps use, in light and dark mode.
+
+- id: red
+  name: "Red"
+  means: "Something’s wrong, or can’t be undone"
+  description: "An error, a failure, or an action that deletes something for good."
+  token: destructive          # the solid color, such as a Delete button
+  tint: destructive-subtle    # the pale background behind a red message
+  ink: destructive            # red text on that pale background
+  icon: circle-alert
+  example: "Couldn’t save"
+  seen_on: ["Error messages", "Delete and remove buttons", "Failed or blocked status"]
+  not_for: "Making something stand out. If nothing is wrong, it isn’t red."
+  apps: all
+  not_to_be_confused_with: [gold]
+
+- id: gold
+  name: "Gold"
+  means: "Needs your attention"
+  description: "Something you should look at soon, or that changed recently. Nothing has gone wrong yet."
+  token: warning
+  tint: warning-subtle
+  ink: warning-foreground
+  icon: triangle-alert
+  example: "Waiting for review"
+  seen_on: ["Warnings before you continue", "Items waiting for someone", "Recently changed meanings"]
+  not_for: "Errors (those are red) or favorites."
+  apps: all
+  not_to_be_confused_with: [red]
+
+- id: green
+  name: "Green"
+  means: "Done, or working as it should"
+  description: "Something finished, saved or passed."
+  token: success
+  tint: success-subtle
+  ink: success-foreground
+  icon: circle-check
+  example: "Saved"
+  seen_on: ["Confirmation messages", "Approved or complete status", "Things that are switched on and working"]
+  not_for: "“Go” or “start” buttons. Those use blue, like every other action."
+  apps: all
+  not_to_be_confused_with: [blue]
+
+- id: light-blue
+  name: "Light blue"
+  means: "Good to know"
+  description: "Helpful information. Nothing is wrong and nothing needs doing."
+  token: info
+  tint: info-subtle
+  ink: info-fg
+  icon: info
+  example: "Updated an hour ago"
+  seen_on: ["Tips and notes", "Information banners"]
+  not_for: "Things you can click. Those are blue."
+  apps: all
+  not_to_be_confused_with: [blue]
+  meaning_changes:
+    - app: clearance
+      changed: 2026-11-20
+      used_to_mean: "Waiting for review"
+      now_color: gold
+
+- id: blue
+  name: "Blue"
+  means: "You can click it, or it’s selected"
+  description: "Links, buttons and the item you’ve picked."
+  token: accent
+  tint: accent-subtle
+  ink: accent
+  icon: mouse-pointer-click
+  example: "Selected"
+  seen_on: ["Links", "Buttons", "The selected tab, row or filter"]
+  not_for: "Information that isn’t clickable."
+  apps: all
+  not_to_be_confused_with: [light-blue, navy]
+
+- id: navy
+  name: "Navy"
+  means: "The main thing to do here"
+  description: "The one most important action on a screen, and our apps’ own brand color."
+  token: primary
+  tint: primary-tint
+  ink: primary
+  icon: square-mouse-pointer
+  example: "Submit"
+  seen_on: ["The main button on a screen", "App names and logos"]
+  not_for: "Every button. A screen has one main action at most."
+  apps: all
+  not_to_be_confused_with: [blue]
+
+- id: gray
+  name: "Gray"
+  means: "Not available, or less important"
+  description: "Something you can’t use right now, or extra detail you can skip."
+  token: muted-foreground
+  tint: muted
+  ink: muted-foreground
+  icon: circle-slash
+  example: "Not available"
+  seen_on: ["Switched-off buttons and fields", "Dates, counts and other small print"]
+  not_for: "Hiding something important. If people need it, it isn’t gray."
+  apps: all

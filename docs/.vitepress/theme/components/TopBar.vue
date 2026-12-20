@@ -18,8 +18,12 @@ const feed = computed(() => {
     id: `changed:${i.slug}:${c.app}`, slug: i.slug, title: `${i.name} changed meaning in ${d.appName(c.app)}`,
     body: `It used to mean “${c.was}”. For that, you’ll now see the ${c.now} icon.`, time: c.on + 'T12:00:00',
   })));
-  return [...added, ...changed].sort((a, b) => b.time.localeCompare(a.time))
-    .map((n) => ({ ...n, context: 'Iconary', href: withBase('/') + '?icon=' + n.slug, read: readIds.value.has(n.id) }));
+  const colorChanged = d.colorChanges.filter(d.isRecent).map((c) => ({
+    id: `color:${c.color.id}:${c.app}`, href: withBase('/colors#' + c.color.id), title: `${c.color.name} changed meaning in ${d.appName(c.app)}`,
+    body: `It used to mean “${c.was}”. For that, you’ll now see ${c.now.name.toLowerCase()}.`, time: c.on + 'T12:00:00',
+  }));
+  return [...added, ...changed, ...colorChanged].sort((a, b) => b.time.localeCompare(a.time))
+    .map((n) => ({ ...n, context: 'Iconary', href: n.href || withBase('/') + '?icon=' + n.slug, read: readIds.value.has(n.id) }));
 });
 function keepRead(e) {
   readIds.value = new Set(e.detail.items.filter((n) => n.read).map((n) => n.id));
@@ -47,7 +51,8 @@ onMounted(async () => {
       </a>
       <span class="id-top__div"></span>
       <nav aria-label="Sections" style="display:flex;align-items:center;gap:var(--space-1)">
-        <a :class="['navlink', active === 'dictionary' && 'active']" :aria-current="active === 'dictionary' ? 'page' : undefined" :href="withBase('/')">Dictionary</a>
+        <a :class="['navlink', active === 'dictionary' && 'active']" :aria-current="active === 'dictionary' ? 'page' : undefined" :href="withBase('/')">Icons</a>
+        <a :class="['navlink', active === 'colors' && 'active']" :aria-current="active === 'colors' ? 'page' : undefined" :href="withBase('/colors')">Colors</a>
         <a :class="['navlink', active === 'changes' && 'active']" :aria-current="active === 'changes' ? 'page' : undefined" :href="withBase('/changes')">What’s changing</a>
         <a :class="['navlink', active === 'about' && 'active']" :aria-current="active === 'about' ? 'page' : undefined" :href="withBase('/about')">About</a>
       </nav>

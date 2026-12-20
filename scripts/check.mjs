@@ -6,4 +6,5 @@ const docs = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../docs
 const { errors, data } = loadDictionary(docs);
 if (errors.length) { console.error(`✗ ${errors.length} problem(s):\n  ` + errors.join('\n  ')); process.exit(1); }
 const changes = data.icons.reduce((n, i) => n + i.changes.length, 0);
-console.log(`✓ ${data.icons.length} icons, ${data.apps.length} apps, ${changes} meaning changes. No problems found.`);
+const colorChanges = data.colors.reduce((n, c) => n + c.changes.length, 0);
+console.log(`✓ ${data.icons.length} icons, ${data.colors.length} colors, ${data.apps.length} apps, ${changes + colorChanges} meaning changes. No problems found.`);

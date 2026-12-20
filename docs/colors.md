@@ -1,0 +1,4 @@
+---
+layout: colors
+title: Colors
+---

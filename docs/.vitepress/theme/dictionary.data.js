@@ -5,7 +5,7 @@ import { loadDictionary } from '../lib/dictionary.js';
 
 const docs = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export default {
-  watch: ['../../icons/*.md', '../../data/*.yaml', '../glyphs.json'],
+  watch: ['../../icons/*.md', '../../data/*.yaml', './tokens.css'],
   load() {
     const { errors, data } = loadDictionary(docs);
     if (errors.length) throw new Error('Iconary has ' + errors.length + ' problem(s):\n  ' + errors.join('\n  '));
