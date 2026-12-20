@@ -356,18 +356,12 @@ tc-header-nav{flex:none}
 .id-color__change--past{background:var(--secondary);border-color:var(--border)}
 .id-color__change .id-badge{margin-top:1px}
 .id-color__change a{display:inline-flex;align-items:center;gap:4px;font-weight:var(--weight-semibold);color:var(--foreground);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:2px}
-.id-color__foot{margin:auto calc(-1 * var(--space-4)) calc(-1 * var(--space-3));padding:var(--space-2-5) var(--space-4) var(--space-3);
-  background:var(--secondary);border-top:1px solid var(--border)}
-.dark .id-color__foot{background:color-mix(in srgb,var(--background) 45%,var(--card))}
-.id-color__confuse{display:flex;flex-direction:column;gap:var(--space-2)}
-.id-color__confuse-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:var(--weight-semibold);letter-spacing:.04em;text-transform:uppercase;color:var(--muted-foreground)}
-.id-color__pills{display:flex;flex-wrap:wrap;gap:var(--space-1-5)}
-.id-color__pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;background:var(--card);border:1px solid var(--border);border-radius:999px;
-  font-size:var(--text-xs);font-weight:var(--weight-medium);color:var(--foreground)!important;text-decoration:none!important;box-shadow:0 1px 2px rgba(15,23,42,.06);
-  transition:border-color var(--tc-duration-fast) var(--tc-ease-standard),transform var(--tc-duration-base) var(--tc-ease-move)}
-.id-color__pill:hover{border-color:var(--primary);transform:translateY(-1px)}
-.id-color__swatch{width:16px;height:16px;border-radius:999px;flex:none;box-shadow:inset 0 0 0 1px rgba(15,23,42,.12)}
-@media (prefers-reduced-motion:reduce){.id-color__pill:hover{transform:none}}
+.id-color__foot{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);margin-top:auto;padding-top:var(--space-2-5);border-top:1px solid var(--border);font-size:var(--text-xs);color:var(--muted-foreground)}
+.id-color__foot code{font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;color:var(--muted-foreground);margin-left:auto}
+.id-color__confuse{display:flex;flex-direction:column;gap:6px}
+.id-color__pills{display:flex;flex-wrap:wrap;gap:4px}
+.id-color__pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 5px;border:1px solid var(--border);border-radius:999px;font-size:11px;color:var(--foreground);text-decoration:none}
+.id-color__pill:hover{border-color:var(--primary);background:var(--secondary)}
 .id-color__dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(15,23,42,.12)}
 .id-ch__swatch{display:block;width:32px;height:32px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(15,23,42,.1)}
 /* About: the meaning colors as a row of swatches */

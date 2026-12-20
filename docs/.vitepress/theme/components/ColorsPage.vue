@@ -44,9 +44,9 @@ const v = (t) => `var(--${t})`;
           </div>
 
           <div v-if="c.confusedWith.length" class="id-color__foot">
-            <span class="id-color__confuse"><span class="id-color__confuse-label"><Glyph name="arrow-left-right" :size="13" :sw="2.25" />Don’t confuse with</span><span class="id-color__pills">
+            <span class="id-color__confuse"><span class="id-color__confuse-label">Don’t confuse with</span><span class="id-color__pills">
               <a v-for="o in c.confusedWith" :key="o" class="id-color__pill" :href="'#' + o" :title="'Not to be confused with ' + d.color(o).name">
-                <span class="id-color__swatch" :style="{ background: v(d.color(o).token) }"></span>{{ d.color(o).name }}
+                <span class="id-color__dot" :style="{ background: v(d.color(o).token) }"></span>{{ d.color(o).name }}
               </a>
             </span></span>
           </div>
