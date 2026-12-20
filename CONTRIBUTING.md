@@ -31,9 +31,10 @@ apps: all
 not_to_be_confused_with: [bookmark, flag, pin]
 meaning_changes:
   - app: mcaap
+    changed: 2026-12-10
     used_to_mean: "High priority"
     now_find_it_under: "Priority marker"
-    now_icon: chevron_up
+    now_icon: chevron-up
 ---
 ```
 
@@ -66,7 +67,7 @@ Add an entry under `meaning_changes` in the icon’s file:
 - `app`: the app where it meant something else
 - `changed`: the date the meaning changed, like `2026-12-01`
 - `used_to_mean`: the old meaning, as people knew it
-- `now_find_it_under`: where that old job lives now
+- `now_find_it_under`: the name of the icon that does that old job now. Only needed when that icon has no entry of its own; when it has one, Iconary uses that entry's name
 - `now_icon`: the Lucide name of the icon that does the old job now
 
 The card shows the badge, and the icon appears under **Changed**, for 90 days after the latest `changed` date. After that the badge goes away by itself. The change stays on “What’s changing” and in the icon’s panel, so people can still look up an old meaning. Delete the entry only if you want it gone from the site completely.

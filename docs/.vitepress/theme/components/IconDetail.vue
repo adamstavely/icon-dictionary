@@ -10,7 +10,7 @@ const props = defineProps({ icon: Object });
 defineEmits(['select']);
 const d = useDictionary();
 // the dictionary entry for the icon a moved meaning now lives under, when there is one
-const nowEntry = (c) => d.icons.find((i) => i.glyph === c.nowIcon);
+const nowEntry = (c) => c.nowSlug && d.icon(c.nowSlug);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // A link that opens the dictionary with this icon selected

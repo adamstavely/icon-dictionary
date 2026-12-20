@@ -57,7 +57,7 @@ export function loadDictionary(docsDir) {
     if (data.apps !== 'all' && !Array.isArray(data.apps)) errors.push(`${where}: apps must be "all" or a list like [imin, mcaap]`);
     for (const a of used) if (!appIds.has(a)) errors.push(`${where}: app "${a}" is not in data/apps.yaml`);
     const changes = (data.meaning_changes || []).map((c, n) => {
-      for (const k of ['app', 'changed', 'used_to_mean', 'now_find_it_under', 'now_icon']) if (!c[k]) errors.push(`${where}: meaning_changes #${n + 1} is missing "${k}"`);
+      for (const k of ['app', 'changed', 'used_to_mean', 'now_icon']) if (!c[k]) errors.push(`${where}: meaning_changes #${n + 1} is missing "${k}"`);
       const on = c.changed ? asDate(c.changed) : null;
       if (c.changed && !on) errors.push(`${where}: meaning_changes #${n + 1} changed "${c.changed}" must be a date like 2026-12-01`);
       if (c.app && !appIds.has(c.app)) errors.push(`${where}: meaning_changes app "${c.app}" is not in data/apps.yaml`);
@@ -82,6 +82,14 @@ export function loadDictionary(docsDir) {
     // one meaning per icon: the same shape can't be defined twice
     if (i.glyph && glyphOwner[i.glyph]) errors.push(`icons/${i.slug}.md: glyph "${i.glyph}" is already defined by icons/${glyphOwner[i.glyph]}.md (one meaning per icon)`);
     else glyphOwner[i.glyph] = i.slug;
+  }
+
+  // A moved meaning is shown under the name of the icon that does that job now. When that icon has its own entry,
+  // its entry's name is used, so the two can't disagree; now_find_it_under is only needed for icons without an entry.
+  for (const i of icons) for (const [n, c] of i.changes.entries()) {
+    const owner = icons.find((o) => o.glyph === c.nowIcon);
+    if (owner) { c.now = owner.name; c.nowSlug = owner.slug; }
+    else if (!c.now) errors.push(`icons/${i.slug}.md: meaning_changes #${n + 1} needs now_find_it_under, because no entry uses the icon "${c.nowIcon}"`);
   }
 
   // the site's own UI icons, plus every shape an entry uses
