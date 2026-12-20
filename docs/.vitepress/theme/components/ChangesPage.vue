@@ -14,6 +14,11 @@ const appsWithChanges = d.apps.filter((a) => d.changesIn(a.id).length);
 const options = [{ value: 'all', label: 'All apps', count: d.changes.length }, ...appsWithChanges.map((a) => ({ value: a.id, label: a.name, count: d.changesIn(a.id).length }))];
 // newest first
 const list = computed(() => (app.value === 'all' ? d.changes : d.changesIn(app.value)).slice().sort((a, b) => b.on.localeCompare(a.on)));
+// split by age: the last 90 days, then everything older
+const sections = computed(() => [
+  { key: 'recent', title: 'Recently changed', note: `(within the last ${CHANGED_FOR_DAYS} days)`, rows: list.value.filter(d.isRecent), empty: `No icons changed meaning in the last ${CHANGED_FOR_DAYS} days.` },
+  { key: 'earlier', title: 'Earlier changes', note: '', rows: list.value.filter((c) => !d.isRecent(c)), empty: '' },
+].filter((sct) => sct.rows.length || sct.empty));
 const changed = d.icons.filter((i) => i.changes.length);
 const open = (slug) => router.go(withBase('/?icon=' + slug));
 </script>
@@ -32,21 +37,25 @@ const open = (slug) => router.go(withBase('/?icon=' + slug));
   </section>
 
   <div class="id-wrap" style="padding-top:var(--space-6);padding-bottom:var(--space-16)">
-    <div class="card" style="overflow:hidden">
-      <table class="tbl id-ch">
-        <thead><tr><th scope="col">Icon</th><th scope="col">Changed</th><th v-if="app === 'all'" scope="col">App</th><th scope="col">Used to mean</th><th scope="col">Now means</th><th scope="col">Looking for the old one?</th></tr></thead>
-        <tbody>
-          <tr v-for="c in list" :key="c.app + c.icon.slug" @click="open(c.icon.slug)">
-            <td><a :href="withBase('/?icon=' + c.icon.slug)" :aria-label="c.icon.name" @click.stop><GlyphTile :name="c.icon.glyph" :size="32" /></a></td>
-            <td class="sec" style="white-space:nowrap"><span style="display:inline-flex;align-items:center;gap:var(--space-2)">{{ d.formatDate(c.on) }}<ChangeBadge v-if="d.isRecent(c)" /></span></td>
-            <td v-if="app === 'all'" class="sec">{{ d.appName(c.app) }}</td>
-            <td class="sec">{{ c.was }}</td>
-            <td><b>{{ c.icon.name }}</b></td>
-            <td><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><span class="id-now"><Glyph :name="c.nowIcon" :size="15" /></span>{{ c.now }}</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <section v-for="(sct, n) in sections" :key="sct.key" :style="n ? 'margin-top:var(--space-10)' : ''" :aria-labelledby="'id-ch-' + sct.key">
+      <h2 :id="'id-ch-' + sct.key" class="id-group__h">{{ sct.title }}<em v-if="sct.note" class="id-ch__note">{{ sct.note }}</em><span>{{ sct.rows.length }}</span></h2>
+      <div v-if="sct.rows.length" class="card" style="overflow:hidden">
+        <table class="tbl id-ch id-ch--list">
+          <thead><tr><th scope="col">Icon</th><th scope="col">Changed</th><th v-if="app === 'all'" scope="col">App</th><th scope="col">Used to mean</th><th scope="col">Now means</th><th scope="col">Looking for the old one?</th></tr></thead>
+          <tbody>
+            <tr v-for="c in sct.rows" :key="c.app + c.icon.slug" @click="open(c.icon.slug)">
+              <td><a :href="withBase('/?icon=' + c.icon.slug)" :aria-label="c.icon.name" @click.stop><GlyphTile :name="c.icon.glyph" :size="32" /></a></td>
+              <td class="sec" style="white-space:nowrap">{{ d.formatDate(c.on) }}</td>
+              <td v-if="app === 'all'" class="sec">{{ d.appName(c.app) }}</td>
+              <td class="sec">{{ c.was }}</td>
+              <td><b>{{ c.icon.name }}</b></td>
+              <td><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><span class="id-now"><Glyph :name="c.nowIcon" :size="15" /></span>{{ c.now }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p v-else class="muted" style="margin:0">{{ sct.empty }}</p>
+    </section>
 
     <h2 class="id-group__h" style="margin-top:var(--space-10)">Every app, side by side<span>{{ changed.length }}</span></h2>
     <div class="card" style="overflow-x:auto">

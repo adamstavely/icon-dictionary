@@ -312,3 +312,11 @@ tc-header-nav{flex:none}
 .id-mc__was b{font-weight:var(--weight-medium);color:var(--foreground)}
 .id-mc__nowline{margin:0 0 var(--space-1);font-size:var(--text-xs);color:var(--muted-foreground)}
 .id-mc__now{font-size:var(--text-sm)}
+.id-ch__note{font-style:normal;font-weight:var(--weight-regular,400);color:var(--muted-foreground);margin-left:-2px}
+/* the recent and earlier tables share column widths, so they line up */
+.id-ch--list{table-layout:fixed;width:100%}
+.id-ch--list th:nth-child(1){width:84px}
+.id-ch--list th:nth-child(2){width:15%}
+.id-ch--list th:nth-child(3){width:16%}
+.id-ch--list th:nth-child(4){width:19%}
+.id-ch--list th:nth-child(5){width:17%}
