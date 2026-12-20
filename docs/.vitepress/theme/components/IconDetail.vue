@@ -65,8 +65,8 @@ function share() {
         <div><dt>Used in</dt><dd>{{ d.appList(icon) }}</dd></div>
       </dl>
 
-      <div v-if="icon.variants.length">
-        <div class="id-label">Other ways you’ll see it</div>
+      <section v-if="icon.variants.length" class="id-psec" aria-labelledby="id-variants-title">
+        <h3 id="id-variants-title" class="id-psec__h"><Glyph name="layers" :size="14" :sw="2.25" />Other ways you’ll see it</h3>
         <ul class="id-variants">
           <li v-for="f in forms" :key="f.key">
             <button type="button" :aria-pressed="preview === f.key" @mouseenter="preview = f.key" @focus="preview = f.key" @click="preview = f.key"
@@ -76,7 +76,7 @@ function share() {
             </button>
           </li>
         </ul>
-      </div>
+      </section>
 
       <section v-if="icon.changes.length" :class="['id-mc', !d.isChanged(icon) && 'id-mc--past']" aria-labelledby="id-mc-title">
         <header class="id-mc__head">
@@ -98,19 +98,17 @@ function share() {
         <a class="id-mc__all" :href="withBase('/changes')">See everything that’s changing<Glyph name="chevron-right" :size="14" /></a>
       </section>
 
-      <section v-if="icon.confusedWith.length" class="id-alike" aria-labelledby="id-alike-title">
-        <header class="id-alike__head">
-          <span class="id-alike__icon"><Glyph name="arrow-left-right" :size="14" :sw="2.25" /></span>
-          <div>
-            <h3 id="id-alike-title" class="id-alike__title">Not to be confused with</h3>
-            <p class="id-alike__sub">These look similar but mean something else.</p>
-          </div>
-        </header>
-        <button v-for="slug in icon.confusedWith" :key="slug" type="button" class="id-alike__row" @click="$emit('select', slug)">
-          <GlyphTile :name="d.icon(slug).glyph" :size="32" />
-          <span class="id-alike__text"><b>{{ d.icon(slug).name }}</b><span>{{ d.icon(slug).spot }}</span></span>
-          <Glyph name="chevron-right" :size="14" class="id-alike__chev" />
-        </button>
+      <section v-if="icon.confusedWith.length" class="id-psec" aria-labelledby="id-alike-title">
+        <h3 id="id-alike-title" class="id-psec__h"><Glyph name="arrow-left-right" :size="14" :sw="2.25" />Not to be confused with</h3>
+        <ul class="id-variants">
+          <li v-for="slug in icon.confusedWith" :key="slug">
+            <button type="button" @click="$emit('select', slug)">
+              <GlyphTile :name="d.icon(slug).glyph" :size="30" />
+              <span class="id-psec__text"><b>{{ d.icon(slug).name }}</b><span class="muted">{{ d.icon(slug).spot }}</span></span>
+              <Glyph name="chevron-right" :size="14" class="id-psec__chev" />
+            </button>
+          </li>
+        </ul>
       </section>
 
       <div class="id-share">
