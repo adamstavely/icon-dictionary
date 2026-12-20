@@ -58,7 +58,7 @@ function share() {
       <div v-if="icon.changes.length" :class="['id-retire', !d.isChanged(icon) && 'id-retire--past']">
         <div style="display:flex;align-items:center;gap:var(--space-2)"><ChangeBadge v-if="d.isChanged(icon)" /><div class="id-label">{{ d.isChanged(icon) ? 'Meaning updated: older meanings, retiring' : 'Older meanings' }}</div></div>
         <div v-for="c in icon.changes" :key="c.app" class="id-retire__row">
-          <span class="sec">{{ d.appName(c.app) }}:</span> <s class="muted">{{ c.was }}</s>
+          <span class="sec">{{ d.appName(c.app) }}:</span> <span>{{ c.was }}</span>
           <span class="muted"> → now </span><b>{{ c.now }}</b>
           <Glyph :name="c.nowIcon" :size="14" style="color:var(--secondary-foreground);margin-left:4px;vertical-align:-2px" />
           <span class="muted" style="font-size:var(--text-xs);margin-left:var(--space-1-5)">since {{ d.formatDate(c.on) }}</span>

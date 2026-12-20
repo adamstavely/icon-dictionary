@@ -40,7 +40,7 @@ const open = (slug) => router.go(withBase('/?icon=' + slug));
             <td><a :href="withBase('/?icon=' + c.icon.slug)" :aria-label="c.icon.name" @click.stop><GlyphTile :name="c.icon.glyph" :size="32" /></a></td>
             <td class="sec" style="white-space:nowrap"><span style="display:inline-flex;align-items:center;gap:var(--space-2)">{{ d.formatDate(c.on) }}<ChangeBadge v-if="d.isRecent(c)" /></span></td>
             <td v-if="app === 'all'" class="sec">{{ d.appName(c.app) }}</td>
-            <td><s class="muted">{{ c.was }}</s></td>
+            <td class="sec">{{ c.was }}</td>
             <td><b>{{ c.icon.name }}</b></td>
             <td><span style="display:inline-flex;align-items:center;gap:var(--space-2)"><span class="id-now"><Glyph :name="c.nowIcon" :size="15" /></span>{{ c.now }}</span></td>
           </tr>
