@@ -4,9 +4,8 @@ import { useData, withBase, Content } from 'vitepress';
 import TopBar from './components/TopBar.vue';
 import DictionaryPage from './components/DictionaryPage.vue';
 import ChangesPage from './components/ChangesPage.vue';
-import { useDictionary, today } from './useDictionary.js';
+import { today } from './useDictionary.js';
 const { page, frontmatter } = useData();
-const d = useDictionary();
 onMounted(() => { today.value = Date.now(); });
 const kind = computed(() => page.value.isNotFound ? '404'
   : frontmatter.value.layout === 'dictionary' ? 'dictionary'
@@ -24,10 +23,5 @@ const kind = computed(() => page.value.isNotFound ? '404'
     <div v-else-if="kind === 'wide'" class="id-wrap"><Content /></div>
     <div v-else class="id-wrap id-doc"><Content /></div>
   </main>
-  <footer class="id-foot">
-    <div class="id-wrap">
-      <span>Icon shapes from the IMIN design system, last copied {{ d.glyphsSynced }}.</span>
-    </div>
-  </footer>
   </div>
 </template>

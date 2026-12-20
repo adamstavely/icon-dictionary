@@ -114,9 +114,6 @@ body{margin:0;min-height:100vh;background:var(--background);color:var(--foregrou
 .id-retire .id-label{margin-bottom:0}
 .id-retire>div:first-child{margin-bottom:var(--space-1-5)}
 
-/* footer */
-.id-foot{border-top:1px solid var(--border);padding:var(--space-5) 0 var(--space-8);font-size:var(--text-sm);color:var(--muted-foreground)}
-.id-foot .id-wrap{display:flex;gap:var(--space-4);flex-wrap:wrap;justify-content:space-between}
 
 /* one icon's own page */
 .id-page{max-width:640px;padding-top:var(--space-4);padding-bottom:var(--space-16)}
@@ -169,7 +166,6 @@ body{margin:0;min-height:100vh;background:var(--background);color:var(--foregrou
 .id-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
 .id-tile[aria-pressed="true"]{box-shadow:var(--shadow-md)}
 .id-doc{background:transparent}
-.id-foot{background:color-mix(in srgb,var(--card) 60%,transparent)}
 
 /* ── dark mode: IMIN's dark palette (DESIGN_SYSTEM.md, .dark on <html>) ── */
 .dark{
