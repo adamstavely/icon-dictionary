@@ -49,6 +49,7 @@ onMounted(async () => {
       <nav aria-label="Sections" style="display:flex;align-items:center;gap:var(--space-1)">
         <a :class="['navlink', active === 'dictionary' && 'active']" :aria-current="active === 'dictionary' ? 'page' : undefined" :href="withBase('/')">Dictionary</a>
         <a :class="['navlink', active === 'changes' && 'active']" :aria-current="active === 'changes' ? 'page' : undefined" :href="withBase('/changes')">What’s changing</a>
+        <a :class="['navlink', active === 'about' && 'active']" :aria-current="active === 'about' ? 'page' : undefined" :href="withBase('/about')">About</a>
       </nav>
       <div style="flex:1"></div>
       <a class="btn btn-secondary" :href="theme.reportUrl"><Glyph name="message-square-exclamation-point" :size="15" />Report a mismatch</a>
