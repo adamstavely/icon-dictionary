@@ -60,7 +60,7 @@ const open = (href) => router.go(href);
               <td class="sec">{{ c.was }}</td>
               <td><b>{{ c.nowMeans }}</b></td>
               <td><span style="display:inline-flex;align-items:center;gap:var(--space-2)">
-                <span class="id-now"><Glyph v-if="c.nowGlyph" :name="c.nowGlyph" :size="15" /><span v-else class="id-color__dot" :style="{ background: 'var(--' + c.nowToken + ')' }"></span></span>{{ c.nowName }}
+                <span v-if="c.nowGlyph" class="id-now"><Glyph :name="c.nowGlyph" :size="15" /></span><span v-else class="id-now id-now--swatch" :style="{ background: 'var(--' + c.nowToken + ')' }"></span>{{ c.nowName }}
               </span></td>
             </tr>
           </tbody>

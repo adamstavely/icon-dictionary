@@ -373,3 +373,4 @@ tc-header-nav{flex:none}
 .id-about-colors__chip{width:28px;height:28px;border-radius:8px;margin-bottom:var(--space-1-5);box-shadow:inset 0 0 0 1px rgba(15,23,42,.1)}
 @media (prefers-reduced-motion:reduce){.id-about-colors__item:hover{transform:none}}
 .id-color__facts{margin-bottom:var(--space-2)}
+.id-now--swatch{box-shadow:inset 0 0 0 1px rgba(15,23,42,.1)}
