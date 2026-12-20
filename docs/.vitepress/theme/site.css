@@ -215,4 +215,4 @@ tc-header-nav{flex:none}
 /* the bell's badge hangs past its button: give it room before the app picker */
 .id-top__end tc-notifications{margin-right:var(--tc-space-2,8px)}
 /* Header Nav's hairline before the avatar, drawn like the header's other divider */
-.id-top__end .ui-hn__sep{background:var(--border-strong);height:26px}
+.id-top__end .ui-hn__sep{background:var(--border-strong);width:1px;height:26px}
