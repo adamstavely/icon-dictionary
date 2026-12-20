@@ -1,6 +1,6 @@
-# Icon dictionary
+# Iconary
 
-A VitePress site that tells people what every icon in our apps means, where it's used, and which look-alikes mean something else. It's styled with the IMIN design system, its header is Trenchcoat's Header Nav, and its icons are Lucide.
+Iconary is a VitePress site that tells people what every icon in our apps means, where it's used, and which look-alikes mean something else. It's styled with the IMIN design system, its header is Trenchcoat's Header Nav, and its icons are Lucide.
 
 ```sh
 GITHUB_PACKAGES_TOKEN=$(gh auth token) npm install

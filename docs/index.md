@@ -1,4 +1,4 @@
 ---
 layout: dictionary
-title: Icon dictionary
+title: Iconary
 ---

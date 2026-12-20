@@ -21,7 +21,7 @@ async function copy() {
   copied.value = true; clearTimeout(timer); timer = setTimeout(() => (copied.value = false), 2000);
 }
 function share() {
-  navigator.share({ title: props.icon.name + ' | Icon dictionary', text: props.icon.definition, url: link() }).catch(() => {});
+  navigator.share({ title: props.icon.name + ' | Iconary', text: props.icon.definition, url: link() }).catch(() => {});
 }
 </script>
 <template>

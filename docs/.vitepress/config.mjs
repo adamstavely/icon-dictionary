@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress';
 import matter from 'gray-matter';
 
 export default defineConfig({
-  title: 'Icon dictionary',
+  title: 'Iconary',
   description: 'What every icon in our apps means, where it’s used, and which look-alikes mean something else.',
   lang: 'en-US',
   // For a site served from a sub-path (for example GitHub Pages), build with BASE=/repo-name/

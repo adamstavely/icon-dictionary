@@ -8,7 +8,7 @@ export default {
   watch: ['../../icons/*.md', '../../data/*.yaml', '../glyphs.json'],
   load() {
     const { errors, data } = loadDictionary(docs);
-    if (errors.length) throw new Error('Icon dictionary has ' + errors.length + ' problem(s):\n  ' + errors.join('\n  '));
+    if (errors.length) throw new Error('Iconary has ' + errors.length + ' problem(s):\n  ' + errors.join('\n  '));
     return data;
   },
 };

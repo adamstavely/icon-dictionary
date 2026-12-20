@@ -1,4 +1,4 @@
-# How to update this dictionary
+# How to update Iconary
 
 Every entry in the dictionary comes from a small text file. To change what the site says, change the file, then check it.
 

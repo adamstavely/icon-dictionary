@@ -19,7 +19,7 @@ const feed = computed(() => {
     body: `Used to mean: ${c.was}. Now find that under ${c.now}.`, time: c.on + 'T12:00:00',
   })));
   return [...added, ...changed].sort((a, b) => b.time.localeCompare(a.time))
-    .map((n) => ({ ...n, context: 'Icon dictionary', href: withBase('/') + '?icon=' + n.slug, read: readIds.value.has(n.id) }));
+    .map((n) => ({ ...n, context: 'Iconary', href: withBase('/') + '?icon=' + n.slug, read: readIds.value.has(n.id) }));
 });
 function keepRead(e) {
   readIds.value = new Set(e.detail.items.filter((n) => n.read).map((n) => n.id));
@@ -42,7 +42,7 @@ onMounted(async () => {
     <div class="id-top__in">
       <a class="id-brand" :href="withBase('/')">
         <span class="id-brand__mark"><Glyph name="book-open" :size="16" /></span>
-        <span>Icon dictionary</span>
+        <span>Iconary</span>
       </a>
       <span class="id-top__div"></span>
       <nav aria-label="Sections" style="display:flex;align-items:center;gap:var(--space-1)">

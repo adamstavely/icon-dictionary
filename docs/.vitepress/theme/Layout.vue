@@ -19,7 +19,7 @@ const kind = computed(() => page.value.isNotFound ? '404'
   <main>
     <DictionaryPage v-if="kind === 'dictionary'" />
     <ChangesPage v-else-if="kind === 'changes'" />
-    <div v-else-if="kind === '404'" class="id-wrap id-doc"><h1>Page not found</h1><p><a :href="withBase('/')">Go to the icon dictionary</a></p></div>
+    <div v-else-if="kind === '404'" class="id-wrap id-doc"><h1>Page not found</h1><p><a :href="withBase('/')">Go to Iconary</a></p></div>
     <div v-else-if="kind === 'wide'" class="id-wrap"><Content /></div>
     <div v-else class="id-wrap id-doc"><Content /></div>
   </main>
