@@ -1,6 +1,6 @@
 ---
 name: "AI"
-glyph: sparkle
+glyph: sparkles
 shape: lenses
 task: find
 definition: "Marks anything made or done by AI. Used for AI and nothing else."

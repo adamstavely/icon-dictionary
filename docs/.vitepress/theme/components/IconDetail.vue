@@ -41,6 +41,20 @@ function share() {
         <div><dt>Used in</dt><dd>{{ d.appList(icon) }}</dd></div>
       </dl>
 
+      <div v-if="icon.variants.length">
+        <div class="id-label">Other ways you’ll see it</div>
+        <ul class="id-variants">
+          <li>
+            <span class="id-variants__tile"><Glyph :name="icon.glyph" :size="20" /></span>
+            <span><b>Outline</b><span class="muted">The usual form.</span></span>
+          </li>
+          <li v-for="v in icon.variants" :key="v.label">
+            <span class="id-variants__tile"><Glyph :name="v.glyph" :size="20" :filled="v.filled" /></span>
+            <span><b>{{ v.label }}</b><span class="muted">{{ v.when }}</span></span>
+          </li>
+        </ul>
+      </div>
+
       <div v-if="icon.changes.length" :class="['id-retire', !d.isChanged(icon) && 'id-retire--past']">
         <div style="display:flex;align-items:center;gap:var(--space-2)"><ChangeBadge v-if="d.isChanged(icon)" /><div class="id-label">{{ d.isChanged(icon) ? 'Meaning updated: older meanings, retiring' : 'Older meanings' }}</div></div>
         <div v-for="c in icon.changes" :key="c.app" class="id-retire__row">
@@ -58,7 +72,7 @@ function share() {
           <button v-for="slug in icon.confusedWith" :key="slug" type="button" class="id-confuse__row" @click="$emit('select', slug)">
             <GlyphTile :name="d.icon(slug).glyph" :size="30" />
             <span style="flex:1;min-width:0"><b>{{ d.icon(slug).name }}</b><span class="muted"> — {{ d.icon(slug).spot }}</span></span>
-            <Glyph name="chevron_right" :size="14" style="color:var(--ink-4);flex:none" />
+            <Glyph name="chevron-right" :size="14" style="color:var(--ink-4);flex:none" />
           </button>
         </div>
       </div>

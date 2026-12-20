@@ -13,5 +13,9 @@ meaning_changes:
     changed: 2026-11-18
     used_to_mean: "Show/hide section"
     now_find_it_under: "Switch on the section"
-    now_icon: sliders
+    now_icon: sliders-horizontal
+variants:
+  - label: "Crossed out"
+    icon: eye-off
+    seen_when: "It’s hidden, or select it to hide it."
 ---

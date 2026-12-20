@@ -12,11 +12,13 @@ export default defineConfig({
   srcExclude: ['icons/**'],
   lastUpdated: false,
   head: [['meta', { name: 'theme-color', content: '#1D3557' }]],
+  // Trenchcoat's elements (tc-header-nav and the rest) are custom elements, not Vue components
+  vue: { template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('tc-') } } },
   themeConfig: {
+    // The signed-in person, for Trenchcoat's Header Nav (avatar and account card). A placeholder until the
+    // apps' SSO is hooked up: set it from the SSO session then ({ name, email, avatar?: photo URL }).
+    user: { name: 'Tyler Chen', email: 'tyler.chen@imin.team' },
     // Where "Report a mismatch" goes. Point it at your issue tracker or form.
-    // The signed-in person, for the avatar. A placeholder until the apps' SSO is hooked up:
-    // set it from the SSO session then ({ name, avatar?: photo URL }); with no user, no avatar shows.
-    user: { name: 'Tyler Chen' },
     reportUrl: 'https://github.com/adamstavely/icon-dictionary/issues/new?title=Icon%20mismatch%3A%20',
   },
 });

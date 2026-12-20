@@ -14,4 +14,8 @@ meaning_changes:
     used_to_mean: "Bookmark"
     now_find_it_under: "Save for later"
     now_icon: bookmark
+variants:
+  - label: "Filled"
+    filled: true
+    seen_when: "It’s flagged for review."
 ---

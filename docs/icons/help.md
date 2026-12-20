@@ -1,6 +1,6 @@
 ---
 name: "Help"
-glyph: help
+glyph: circle-question-mark
 shape: lenses
 task: find
 definition: "Opens help, guides and tours for this page."

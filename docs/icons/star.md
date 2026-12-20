@@ -13,5 +13,9 @@ meaning_changes:
     changed: 2026-12-10
     used_to_mean: "High priority"
     now_find_it_under: "Priority marker"
-    now_icon: chevron_up
+    now_icon: chevron-up
+variants:
+  - label: "Filled"
+    filled: true
+    seen_when: "It’s in your favorites."
 ---

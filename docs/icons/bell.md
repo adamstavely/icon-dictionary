@@ -14,4 +14,14 @@ meaning_changes:
     used_to_mean: "Reminders"
     now_find_it_under: "Reminders"
     now_icon: calendar
+variants:
+  - label: "With a dot"
+    icon: bell-dot
+    seen_when: "There are notifications you haven’t read."
+  - label: "Ringing"
+    icon: bell-ring
+    seen_when: "A reminder is going off now."
+  - label: "Crossed out"
+    icon: bell-off
+    seen_when: "Notifications are muted."
 ---

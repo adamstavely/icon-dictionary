@@ -1,6 +1,6 @@
 ---
 name: "Resume / re-run"
-glyph: sync
+glyph: refresh-cw
 shape: arrows
 task: move
 definition: "Starts a stopped or finished run again."

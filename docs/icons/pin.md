@@ -13,5 +13,12 @@ meaning_changes:
     changed: 2026-11-05
     used_to_mean: "Location"
     now_find_it_under: "Location"
-    now_icon: pin_loc
+    now_icon: map-pin
+variants:
+  - label: "Filled"
+    filled: true
+    seen_when: "It’s pinned to the top."
+  - label: "Crossed out"
+    icon: pin-off
+    seen_when: "Unpin it."
 ---

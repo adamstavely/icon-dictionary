@@ -1,6 +1,6 @@
 ---
 name: "Board view"
-glyph: columns
+glyph: kanban
 shape: views
 task: view
 definition: "Shows work in columns you can move cards between."

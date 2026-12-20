@@ -1,6 +1,6 @@
 ---
 name: "Done"
-glyph: check_circle
+glyph: circle-check
 shape: status
 task: status
 definition: "Finished, approved or passed."

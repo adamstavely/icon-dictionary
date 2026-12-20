@@ -1,4 +1,5 @@
 # Apps covered by the dictionary. id is what icon files use in apps: and changes:.
+# Optional: url (the app picker in the header links to it) and description (a short line shown on its tile).
 - id: imin
   name: "IMIN"
 - id: mcaap

@@ -1,6 +1,6 @@
 ---
 name: "Dashboard"
-glyph: grid
+glyph: layout-dashboard
 shape: views
 task: view
 definition: "The overview page, or a view of cards in a grid."
@@ -13,5 +13,5 @@ meaning_changes:
     changed: 2026-07-14
     used_to_mean: "Apps menu"
     now_find_it_under: "Apps menu"
-    now_icon: apps
+    now_icon: layout-grid
 ---

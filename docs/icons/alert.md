@@ -1,6 +1,6 @@
 ---
 name: "Warning"
-glyph: alert
+glyph: triangle-exclamation-point
 shape: status
 task: status
 definition: "Something needs your attention before you go on."

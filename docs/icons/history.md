@@ -1,6 +1,6 @@
 ---
 name: "History"
-glyph: history
+glyph: rotate-ccw-clock
 shape: status
 task: status
 definition: "Past activity and changes, newest first."

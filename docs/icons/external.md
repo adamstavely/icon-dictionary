@@ -1,6 +1,6 @@
 ---
 name: "Opens in a new tab"
-glyph: external
+glyph: external-link
 shape: arrows
 task: move
 definition: "Shows the link opens outside the app, in a new tab."

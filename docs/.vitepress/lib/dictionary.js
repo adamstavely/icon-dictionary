@@ -2,11 +2,21 @@
 //   docs/data/apps.yaml     apps the dictionary covers
 //   docs/data/groups.yaml   "By shape" and "By task" groups
 //   docs/icons/*.md         one file per icon (front matter = the entry; body = optional extra notes)
-//   docs/.vitepress/glyphs.json  icon shapes, copied from IMIN by `npm run sync-glyphs`
+// Icon shapes come from Lucide (the `lucide` package): `glyph` and `now_icon` are Lucide names, such as circle-check.
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 import matter from 'gray-matter';
+import { icons as LUCIDE } from 'lucide';
+import lucidePkg from 'lucide/package.json' with { type: 'json' };
+
+// "circle-check" → the Lucide icon's SVG insides, or undefined if Lucide has no such icon
+const pascal = (name) => String(name).split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join('');
+const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+function lucideSvg(name) {
+  const node = LUCIDE[pascal(name)];
+  return node && node.map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${esc(v)}"`).join(' ')}/>`).join('');
+}
 
 // Dates are written YYYY-MM-DD. YAML may hand them over as Date objects.
 function asDate(v) {
@@ -22,7 +32,6 @@ export function loadDictionary(docsDir) {
   const apps = YAML.parse(read('data/apps.yaml')) || [];
   const groups = YAML.parse(read('data/groups.yaml')) || {};
   const shapes = groups.shapes || [], tasks = groups.tasks || [];
-  const glyphFile = JSON.parse(read('.vitepress/glyphs.json'));
   const appIds = new Set(apps.map((a) => a.id));
   const shapeIds = new Set(shapes.map((s) => s.id));
   const taskIds = new Set(tasks.map((t) => t.id));
@@ -33,7 +42,15 @@ export function loadDictionary(docsDir) {
     const { data } = matter(read('icons/' + f));
     const where = `icons/${f}`;
     for (const k of REQUIRED) if (data[k] == null || data[k] === '') errors.push(`${where}: missing "${k}"`);
-    if (data.glyph && !glyphFile.glyphs[data.glyph]) errors.push(`${where}: glyph "${data.glyph}" is not an IMIN icon (run npm run sync-glyphs, or fix the name)`);
+    if (data.glyph && !lucideSvg(data.glyph)) errors.push(`${where}: glyph "${data.glyph}" is not a Lucide icon name (see lucide.dev/icons)`);
+    const variants = Array.isArray(data.variants) ? data.variants : data.variants == null ? [] : (errors.push(`${where}: variants must be a list`), []);
+    variants.forEach((v, n) => {
+      const at = `${where}: variants[${n}]`;
+      if (!v?.label) errors.push(`${at} needs a label, such as "Filled" or "Off"`);
+      if (!v?.seen_when) errors.push(`${at} needs seen_when (when people see it this way)`);
+      if (v?.icon && !lucideSvg(v.icon)) errors.push(`${at}: icon "${v.icon}" is not a Lucide icon name`);
+      if (!v?.icon && !v?.filled) errors.push(`${at} needs icon (another Lucide icon) or filled: true`);
+    });
     if (data.shape && !shapeIds.has(data.shape)) errors.push(`${where}: shape "${data.shape}" is not in data/groups.yaml`);
     if (data.task && !taskIds.has(data.task)) errors.push(`${where}: task "${data.task}" is not in data/groups.yaml`);
     const used = data.apps === 'all' ? [...appIds] : Array.isArray(data.apps) ? data.apps : [];
@@ -44,7 +61,7 @@ export function loadDictionary(docsDir) {
       const on = c.changed ? asDate(c.changed) : null;
       if (c.changed && !on) errors.push(`${where}: meaning_changes #${n + 1} changed "${c.changed}" must be a date like 2026-12-01`);
       if (c.app && !appIds.has(c.app)) errors.push(`${where}: meaning_changes app "${c.app}" is not in data/apps.yaml`);
-      if (c.now_icon && !glyphFile.glyphs[c.now_icon]) errors.push(`${where}: now_icon "${c.now_icon}" is not an IMIN icon`);
+      if (c.now_icon && !lucideSvg(c.now_icon)) errors.push(`${where}: now_icon "${c.now_icon}" is not a Lucide icon name`);
       return { app: c.app, on, was: c.used_to_mean, now: c.now_find_it_under, nowIcon: c.now_icon };
     });
     // added: the date the icon joined the dictionary (YYYY-MM-DD). Recent ones show under "New".
@@ -54,6 +71,7 @@ export function loadDictionary(docsDir) {
       slug, name: data.name, glyph: data.glyph, shape: data.shape, task: data.task,
       definition: data.definition, useItTo: data.use_it_to, spot: data.how_to_spot_it,
       apps: used, allApps: data.apps === 'all', confusedWith: data.not_to_be_confused_with || [], changes, added,
+      variants: variants.map((v) => ({ label: v.label, glyph: v.icon || data.glyph, filled: !!v.filled, when: v.seen_when })),
     };
   });
 
@@ -67,8 +85,8 @@ export function loadDictionary(docsDir) {
   }
 
   // the site's own UI icons, plus every shape an entry uses
-  const UI = ['book', 'issue', 'history', 'chevron_right', 'search', 'x', 'download', 'check', 'link', 'sun', 'moon'];
-  const usedGlyphs = new Set([...UI, ...icons.flatMap((i) => [i.glyph, ...i.changes.map((c) => c.nowIcon)])]);
-  const glyphs = Object.fromEntries([...usedGlyphs].filter((g) => glyphFile.glyphs[g]).map((g) => [g, glyphFile.glyphs[g]]));
-  return { errors, data: { apps, shapes, tasks, icons, glyphs, glyphsSynced: glyphFile.synced, builtOn: new Date().toISOString().slice(0, 10) } };
+  const UI = ['book-open', 'message-square-exclamation-point', 'rotate-ccw-clock', 'chevron-right', 'search', 'x', 'download', 'check', 'link', 'sun', 'moon'];
+  const usedGlyphs = new Set([...UI, ...icons.flatMap((i) => [i.glyph, ...i.changes.map((c) => c.nowIcon), ...i.variants.map((v) => v.glyph)])]);
+  const glyphs = Object.fromEntries([...usedGlyphs].filter((g) => lucideSvg(g)).map((g) => [g, lucideSvg(g)]));
+  return { errors, data: { apps, shapes, tasks, icons, glyphs, lucideVersion: lucidePkg.version, builtOn: new Date().toISOString().slice(0, 10) } };
 }
