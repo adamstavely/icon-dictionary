@@ -13,7 +13,7 @@ const c = star.changes[0];
       <div class="id-story__row"><span class="id-story__tile"><Glyph name="star" :size="20" /></span><span><b>{{ star.name }}</b><span class="muted">in most apps</span></span></div>
       <div class="id-story__row"><span class="id-story__tile id-story__tile--warn"><Glyph name="star" :size="20" /></span><span><b>{{ c.was }}</b><span class="muted">in {{ d.appName(c.app) }}</span></span></div>
     </div>
-    <Glyph name="chevron-right" :size="18" class="id-story__arrow" />
+    <span class="id-story__arrow" aria-hidden="true"><Glyph name="arrow-right" :size="20" :sw="2.25" class="id-story__arrow-r" /><Glyph name="arrow-down" :size="20" :sw="2.25" class="id-story__arrow-d" /></span>
     <div class="id-story__col">
       <div class="id-label">Now, in every app</div>
       <div class="id-story__row"><span class="id-story__tile"><Glyph name="star" :size="20" /></span><span><b>{{ star.name }}</b><span class="muted">one meaning</span></span></div>
