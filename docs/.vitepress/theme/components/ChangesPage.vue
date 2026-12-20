@@ -56,7 +56,7 @@ const open = (slug) => router.go(withBase('/?icon=' + slug));
           <tr v-for="i in changed" :key="i.slug" @click="open(i.slug)">
             <th scope="row"><span style="display:inline-flex;align-items:center;gap:var(--space-2-5)"><GlyphTile :name="i.glyph" :size="28" />{{ i.name }}</span></th>
             <td v-for="a in d.apps" :key="a.id">
-              <span v-if="i.changes.find((c) => c.app === a.id)" class="id-was">was {{ i.changes.find((c) => c.app === a.id).was }}</span>
+              <span v-if="i.changes.find((c) => c.app === a.id)" class="id-was"><Glyph :name="i.glyph" :size="13" />was {{ i.changes.find((c) => c.app === a.id).was }}</span>
               <span v-else-if="i.apps.includes(a.id)" class="sec" style="display:inline-flex;align-items:center;gap:4px"><Glyph name="check" :size="13" style="color:var(--success)" />Same</span>
               <span v-else class="muted">Not used</span>
             </td>
