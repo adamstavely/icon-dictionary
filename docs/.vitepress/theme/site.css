@@ -212,3 +212,7 @@ tc-header-nav{flex:none}
 .id-top__end>tc-header-nav{gap:var(--tc-space-2,8px)}
 /* Trenchcoat's colours follow color-scheme; tie it to the site's own light/dark switch, not the device's */
 :root:not(.dark){color-scheme:light}
+/* the bell's badge hangs past its button: give it room before the app picker */
+.id-top__end tc-notifications{margin-right:var(--tc-space-2,8px)}
+/* Header Nav's hairline before the avatar, drawn like the header's other divider */
+.id-top__end .ui-hn__sep{background:var(--border-strong);height:26px}
