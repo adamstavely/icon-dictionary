@@ -37,9 +37,6 @@ const forms = computed(() => [
   ...props.icon.variants.map((v, n) => ({ key: 'v' + n, ...v })),
 ]);
 const preview = ref('base');
-// the size the stage shows the icon at; 24 is how most apps draw it
-const sizes = [16, 20, 24, 32, 48];
-const size = ref(48);
 const shown = computed(() => forms.value.find((f) => f.key === preview.value) || forms.value[0]);
 watch(() => props.icon.slug, () => { preview.value = 'base'; copyState.value = 'link'; });
 function share() {
@@ -49,17 +46,14 @@ function share() {
 <template>
   <aside class="card id-detail" :aria-label="icon.name">
     <div class="id-detail__hero">
-      <div class="id-stage">
-        <span class="id-stage__guide" aria-hidden="true"></span>
-        <span :class="['id-stage__icon', 'id-stage__icon--' + size]">
-          <tc-icon-swap v-if="swapReady" :key="icon.slug + size" :state.prop="preview">
-            <Glyph v-for="f in forms" :key="f.key" :data-state="f.key" :name="f.glyph" :filled="f.filled" :size="size" :sw="size >= 32 ? 1.5 : 2" />
-          </tc-icon-swap>
-          <Glyph v-else :name="icon.glyph" :size="size" :sw="size >= 32 ? 1.5 : 2" />
-        </span>
-      </div>
-      <div class="id-sizes" role="group" aria-label="Preview size">
-        <button v-for="s in sizes" :key="s" type="button" :aria-pressed="size === s" @click="size = s">{{ s }}<span class="sr-only"> pixels</span></button>
+      <span class="id-detail__big">
+        <tc-icon-swap v-if="swapReady" :key="icon.slug" :state.prop="preview">
+          <Glyph v-for="f in forms" :key="f.key" :data-state="f.key" :name="f.glyph" :filled="f.filled" :size="48" :sw="1.5" />
+        </tc-icon-swap>
+        <Glyph v-else :name="icon.glyph" :size="48" :sw="1.5" />
+      </span>
+      <div class="id-detail__sizes" aria-hidden="true">
+        <span v-for="s in [16, 20, 24]" :key="s"><Glyph :name="shown.glyph" :filled="shown.filled" :size="s" /><em>{{ s }}</em></span>
       </div>
     </div>
     <div class="id-detail__body">
