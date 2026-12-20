@@ -12,6 +12,5 @@ meaning_changes:
   - app: briefing-books
     changed: 2026-12-15
     used_to_mean: "New content"
-    now_find_it_under: "“New” label"
-    now_icon: tag
+    now_icon: circle-dot
 ---
