@@ -27,7 +27,6 @@ const kind = computed(() => page.value.isNotFound ? '404'
   <footer class="id-foot">
     <div class="id-wrap">
       <span>Icon shapes from the IMIN design system, last copied {{ d.glyphsSynced }}.</span>
-      <a class="linkish" :href="withBase('/contributing')">How to update this dictionary</a>
     </div>
   </footer>
   </div>

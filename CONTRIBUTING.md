@@ -1,10 +1,6 @@
----
-title: How to update this dictionary
----
-
 # How to update this dictionary
 
-Every entry in the dictionary comes from a small text file. To change what the site says, change the file, then check and publish it.
+Every entry in the dictionary comes from a small text file. To change what the site says, change the file, then check it.
 
 ## Where everything lives
 
@@ -93,7 +89,7 @@ npm run check
 
 This lists any mistakes, such as an app that doesn’t exist, a look-alike with no file, an icon name IMIN doesn’t have, or two entries for the same icon. The site won’t build until they’re fixed.
 
-## Preview and publish
+## Preview and build
 
 ```sh
 npm install        # first time only
@@ -101,7 +97,7 @@ npm run dev        # preview at http://localhost:5173 while you edit
 npm run build      # makes the finished site in docs/.vitepress/dist
 ```
 
-Changes to the `main` branch publish themselves: GitHub checks the dictionary, builds the site and puts it on GitHub Pages. If the check finds a mistake, nothing is published and the run shows what to fix. A pull request runs the same check, so mistakes show up before they are merged.
+Publishing is switched off for now. The repository has a GitHub workflow (`.github/workflows/pages.yml`) that checks the dictionary, builds the site and puts it on GitHub Pages, but it is disabled in the repository's Actions settings. Turn it back on there when the site should go live.
 
 To host it somewhere else, publish the `docs/.vitepress/dist` folder to any static web host. If the site lives under a sub-path, build with `BASE=/that-path/ npm run build`.
 

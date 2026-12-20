@@ -163,12 +163,7 @@ body{margin:0;min-height:100vh;background:var(--background);color:var(--foregrou
 .id-top__in>.id-top__div:first-of-type{margin:0 var(--space-2)}
 .id-top__in .btn-icon{color:var(--secondary-foreground)}
 /* avatar: IMIN header avatar (accent, 32px, white ring + soft lift) */
-.id-acct{position:relative;margin-left:var(--space-1)}
-.id-acct__btn{display:flex;border:0;background:transparent;padding:0;border-radius:50%}
-.id-acct__btn:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
-.id-acct__av{width:32px;height:32px;box-shadow:0 0 0 2px var(--card),0 1px 3px rgba(29,53,87,.2)}
-.id-acct__menu{position:absolute;top:calc(100% + 10px);right:0;width:250px;padding:var(--space-1-5)}
-.id-acct__menu .menu__item{text-decoration:none}
+.id-acct__av{margin-left:var(--space-1);width:32px;height:32px;box-shadow:0 0 0 2px var(--card),0 1px 3px rgba(29,53,87,.2)}
 /* cards: IMIN .card shadow and .card-hover lift */
 .id-tile{box-shadow:var(--shadow-sm);transition:transform .18s cubic-bezier(0,0,.2,1),box-shadow .2s,border-color .2s}
 .id-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
@@ -197,7 +192,7 @@ body{margin:0;min-height:100vh;background:var(--background);color:var(--foregrou
 .dark .mesh-bg{background:var(--background)}
 .dark .mesh-bg::before{display:none}
 .dark .btn-primary,.dark .btn-accent{color:var(--primary-foreground)}
-.dark .btn-secondary,.dark .navlink.active,.dark .navlink.active:hover,.dark .seg-control__item--active,.dark .empty__icon,.dark .menu{background:var(--card)}
+.dark .btn-secondary,.dark .navlink.active,.dark .navlink.active:hover,.dark .seg-control__item--active,.dark .empty__icon{background:var(--card)}
 .dark .navlink.active{background:var(--secondary)}
 .dark .seg-control__item--active{background:var(--secondary)}
 .dark .id-brand__mark{color:var(--primary-foreground)}
