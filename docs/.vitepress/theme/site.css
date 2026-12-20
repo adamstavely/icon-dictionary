@@ -297,7 +297,7 @@ tc-header-nav{flex:none}
 .id-mc__now--static{cursor:default}.id-mc__now--static:hover{background:none}
 .id-mc__tile{width:26px;height:26px;flex:none;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--secondary);color:var(--primary)}
 .id-mc__chev{color:var(--muted-foreground)}
-.id-mc__all{display:inline-flex;align-items:center;gap:2px;margin:0 var(--space-3) var(--space-3);font-size:var(--text-sm);color:var(--link)}
+.id-mc__all{display:flex;width:fit-content;align-items:center;gap:2px;margin:0 var(--space-3) var(--space-3) auto;font-size:var(--text-sm);color:var(--link)}
 .id-mc__all:hover{text-decoration:underline}
 .id-mc--past{background:var(--secondary);border-color:var(--border)}
 .dark .id-mc--past{background:color-mix(in srgb,var(--secondary) 60%,var(--card));border-color:var(--border)}
