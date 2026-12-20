@@ -88,16 +88,12 @@ function share() {
         </header>
         <div v-for="c in icon.changes" :key="c.app" class="id-mc__item">
           <div class="id-mc__app"><b>{{ d.appName(c.app) }}</b><span>{{ d.formatDate(c.on) }}</span></div>
-          <dl class="id-mc__grid">
-            <dt>Used to mean</dt><dd>{{ c.was }}</dd>
-            <dt>For that, use</dt>
-            <dd>
-              <button v-if="nowEntry(c)" type="button" class="id-mc__now" @click="$emit('select', nowEntry(c).slug)">
-                <span class="id-mc__tile"><Glyph :name="c.nowIcon" :size="16" /></span><b>{{ c.now }}</b><Glyph name="chevron-right" :size="14" class="id-mc__chev" />
-              </button>
-              <span v-else class="id-mc__now id-mc__now--static"><span class="id-mc__tile"><Glyph :name="c.nowIcon" :size="16" /></span><b>{{ c.now }}</b></span>
-            </dd>
-          </dl>
+          <p class="id-mc__was"><span>Used to mean</span><b>{{ c.was }}</b></p>
+          <p class="id-mc__nowline">For “{{ c.was.toLowerCase() }}”, you’ll now see:</p>
+          <button v-if="nowEntry(c)" type="button" class="id-mc__now" @click="$emit('select', nowEntry(c).slug)">
+            <span class="id-mc__tile"><Glyph :name="c.nowIcon" :size="16" /></span><b>{{ c.now }}</b><Glyph name="chevron-right" :size="14" class="id-mc__chev" />
+          </button>
+          <span v-else class="id-mc__now id-mc__now--static"><span class="id-mc__tile"><Glyph :name="c.nowIcon" :size="16" /></span><b>{{ c.now }}</b></span>
         </div>
         <a class="id-mc__all" :href="withBase('/changes')">See everything that’s changing<Glyph name="chevron-right" :size="14" /></a>
       </section>

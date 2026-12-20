@@ -16,7 +16,7 @@ const feed = computed(() => {
   const added = d.icons.filter(d.isNew).map((i) => ({ id: 'new:' + i.slug, slug: i.slug, title: `New icon: ${i.name}`, body: i.definition, time: i.added + 'T12:00:00' }));
   const changed = d.icons.flatMap((i) => i.changes.filter(d.isRecent).map((c) => ({
     id: `changed:${i.slug}:${c.app}`, slug: i.slug, title: `${i.name} changed meaning in ${d.appName(c.app)}`,
-    body: `Used to mean: ${c.was}. Now find that under ${c.now}.`, time: c.on + 'T12:00:00',
+    body: `It used to mean “${c.was}”. For that, you’ll now see the ${c.now} icon.`, time: c.on + 'T12:00:00',
   })));
   return [...added, ...changed].sort((a, b) => b.time.localeCompare(a.time))
     .map((n) => ({ ...n, context: 'Iconary', href: withBase('/') + '?icon=' + n.slug, read: readIds.value.has(n.id) }));
