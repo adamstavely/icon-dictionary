@@ -1,5 +1,5 @@
 <script setup>
-// Decoration behind a page title. "icons": a drift of icon tiles. "colors": a fanned deck of the meaning colors.
+// Decoration behind a page title: a drift of tiles. "icons" fills them with icons, "colors" with the meaning colors.
 // Hidden from screen readers; it says nothing the page doesn't.
 import Glyph from './Glyph.vue';
 import { useDictionary } from '../useDictionary.js';
@@ -16,16 +16,11 @@ const glyphs = [...picks.filter((g) => have.has(g)), ...d.icons.map((i) => i.gly
 const tiles = spots.map(([x, y, depth, rot], n) => ({ x, y, depth, rot, glyph: glyphs[n % glyphs.length], delay: (n % 6) * -1.3 }));
 </script>
 <template>
-  <div :class="['id-art', 'id-art--' + props.kind]" aria-hidden="true">
-    <template v-if="props.kind === 'icons'">
-      <span v-for="(t, n) in tiles" :key="n" class="id-art__tile"
-        :style="{ left: t.x + '%', top: t.y + '%', '--depth': t.depth, '--rot': t.rot + 'deg', animationDelay: t.delay + 's' }">
-        <Glyph :name="t.glyph" :size="20" />
-      </span>
-    </template>
-    <div v-else-if="props.kind === 'colors'" class="id-art__deck">
-      <span v-for="(c, n) in d.colors" :key="c.id" class="id-art__chip"
-        :style="{ background: 'var(--' + c.token + ')', '--i': n - (d.colors.length - 1) / 2 }"></span>
-    </div>
+  <div class="id-art" aria-hidden="true">
+    <span v-for="(t, n) in tiles" :key="n" class="id-art__tile"
+      :style="{ left: t.x + '%', top: t.y + '%', '--depth': t.depth, '--rot': t.rot + 'deg', animationDelay: t.delay + 's' }">
+      <Glyph v-if="props.kind === 'icons'" :name="t.glyph" :size="20" />
+      <span v-else class="id-art__swatch" :style="{ background: 'var(--' + d.colors[n % d.colors.length].token + ')' }"></span>
+    </span>
   </div>
 </template>
