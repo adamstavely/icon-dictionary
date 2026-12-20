@@ -216,5 +216,6 @@ tc-header-nav{flex:none}
 .id-top__end tc-notifications{margin-right:var(--tc-space-2,8px)}
 /* Header Nav's hairline before the avatar, drawn like the header's other divider */
 .id-top__end .ui-hn__sep{background:var(--border-strong);width:1px;height:26px}
-/* changed badge: white on IMIN's brand gold in light (3.3:1); in dark, dark ink on the bright gold */
-.dark .id-badge{background:var(--warning);color:#0F172A}
+/* changed badge, variant: just the icon in gold, no circle. IMIN brand gold in light (3.3:1 on white), bright gold in dark */
+.id-badge{background:none;color:var(--brand-gold);box-shadow:none}
+.dark .id-badge{background:none;color:var(--warning)}
